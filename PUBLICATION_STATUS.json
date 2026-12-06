@@ -1,0 +1,15 @@
+{
+  "schema": "apf.publication_status.v1",
+  "updated": "2026-12-06",
+  "published_paper": {
+    "paper": 1,
+    "title": "APF Paper 1 \u2014 The Enforceability of Distinction",
+    "version": "5.15",
+    "version_doi": "10.5281/zenodo.22819512",
+    "url": "https://admissibilityphysics.com/papers/paper-1/"
+  },
+  "public_catalog": "https://admissibilityphysics.com/corpus.json",
+  "bundled_source_commit": "1d97c5bec39786530bde4a16b33fa9a7393b24c4",
+  "companion_snapshot_status": "historical; publication currency is not code currency",
+  "evidence_scope": "Read published assumptions and exact code before using a claim. Graphs are visualizations, not check execution."
+}
