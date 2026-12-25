@@ -1,11 +1,13 @@
 # Reviewers' Guide — APF Paper 1: The Enforceability of Distinction: Quantum Structure from Finite Enforcement Capacity
 
+> **Edition note.** This guide describes a companion snapshot. For the published argument, use [Paper 1 v5.15](https://admissibilityphysics.com/papers/paper-1/) and the [citation guide](ai_context/CITING.md). For the separate Lean example, see [The Quantum Chain V1.9](https://admissibilityphysics.com/quantum-chain/#proof).
+
 This guide is the physics-first walkthrough for peer reviewers of The Enforceability of Distinction: Quantum Structure from Finite Enforcement Capacity. It addresses the structural assumptions, anticipated objections, and falsification surfaces of the paper's argument. The intended audience is a peer reviewer with a background in physics or mathematics.
 
-The guide complements three other verification routes:
-- The [executable codebase](apf/) (run `python run_checks.py` for the full 18-theorem verification);
+The companion also includes the following resources.
+- The [executable codebase](apf/) (see the local `run_checks.py` entry point).
 - The [Colab notebook](APF_Reviewer_Walkthrough.ipynb) (zero-install, theorem-by-theorem cells with prose + code);
-- The [interactive derivation DAG](https://ethan-brooke.github.io/The-Enforceability-of-Distinction/) (hover-for-details, click-for-dependencies, animated verification).
+- The [interactive derivation DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/) (hover-for-details, click-for-dependencies, animated dependency order).
 
 ---
 
@@ -104,7 +106,7 @@ The full chain from the foundational commitments to this paper's results:
 
 
 
-Each step is a single theorem. The dependencies form a directed acyclic graph (DAG) with no cycles; the [interactive DAG](https://ethan-brooke.github.io/The-Enforceability-of-Distinction/) shows multiple derivation paths to the same result, which is structural redundancy: many results are over-determined and would survive even if individual derivation steps were weakened.
+Each step is a single theorem. The dependencies form a directed acyclic graph (DAG) with no cycles; the [interactive DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/) shows multiple derivation paths to the same result, which is structural redundancy: many results are over-determined and would survive even if individual derivation steps were weakened.
 
 ---
 
@@ -207,7 +209,7 @@ The complex numbers as the unique admissible amplitude field is not a postulate 
 
 ## Citation and Zenodo
 
-This repository is the executable mathematical appendix to APF Paper 1. The canonical archival deposit is at [https://doi.org/10.5281/zenodo.18439200](https://doi.org/10.5281/zenodo.18439200) (DOI: 10.5281/zenodo.18439200).
+Use [Paper 1 v5.15](https://doi.org/10.5281/zenodo.22819512) for this published edition. The [concept DOI](https://doi.org/10.5281/zenodo.18439200) follows the work across editions.
 
 ---
 
