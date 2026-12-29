@@ -26,7 +26,7 @@ Where a theorem needs a further condition, the theorem states it. The most impor
 
 ![The price of what is held rises by at least epsilon at each step that makes a record, and never exceeds C](figures/steps.png)
 
-*A history under persistence. The line shows the price of what is held. It rises by at least ε at every step that makes a record (heavy arrows) and never exceeds C.*
+*A history under persistence. The line shows the price of what is held. It rises by at least ε at every step that makes a record (heavy arrows) and never exceeds C. If there is a way back whenever no record is made, all other steps can be undone.*
 
 ![Order of events in a small system](figures/order_of_events.png)
 
