@@ -1,216 +1,55 @@
-# Reviewers' Guide — APF Paper 1: The Enforceability of Distinction: Quantum Structure from Finite Enforcement Capacity
+# For reviewers: Paper 1
 
-> **Edition note.** This guide describes a companion snapshot. For the published argument, use [Paper 1 v5.15](https://admissibilityphysics.com/papers/paper-1/) and the [citation guide](ai_context/CITING.md). For the separate Lean example, see [The Quantum Chain V1.9](https://admissibilityphysics.com/quantum-chain/#proof).
+This page states what each result of *The Enforceability of Distinction* rests on, where the argument can be attacked, and how the formal statements differ from the text. The numbers refer to the [paper](paper/Paper_1_Enforceability_of_Distinction_v6.4.pdf), version 6.4. In the [Technical Supplement](paper/Paper_1_Enforceability_of_Distinction_Supplement_v10.8.pdf) the theorems have the same numbers with the prefix S.
 
-This guide is the physics-first walkthrough for peer reviewers of The Enforceability of Distinction: Quantum Structure from Finite Enforcement Capacity. It addresses the structural assumptions, anticipated objections, and falsification surfaces of the paper's argument. The intended audience is a peer reviewer with a background in physics or mathematics.
+## What rests on what
 
-The companion also includes the following resources.
-- The [executable codebase](apf/) (see the local `run_checks.py` entry point).
-- The [Colab notebook](APF_Reviewer_Walkthrough.ipynb) (zero-install, theorem-by-theorem cells with prose + code);
-- The [interactive derivation DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/) (hover-for-details, click-for-dependencies, animated dependency order).
+| Result | Finite budget | Least cost | Persistence (K1) | Return (K2) | Further conditions |
+|---|:---:|:---:|:---:|:---:|---|
+| Number of records, Theorem 1(b), (c) | • | •\* | | | |
+| States and budgets of parts, Theorem 4 | | | | | (L1)–(L3) |
+| A record is not undone; order of events, Theorem 5(a), (c) | | | • | | |
+| What can be undone, Theorem 5(b), (d) | | | • | • | |
+| Cost of a change, Theorem 6(a) | • | • | • | | |
+| Undone exactly when free of cost, Theorem 6(b) | • | • | • | • | |
+| Number of steps that make a record, Theorem 7(a) | • | • | • | | |
+| Number of irreversible steps, Theorem 7(b) | • | • | • | • | |
+| Records made and released, Theorem 7(c) | • | •\* | | | |
+| Least volume of a magnetic film, Section 6 | | | | | law of reversal |
+| Reversal is local, Theorems 8 and 9 | | | | | an inverse exists |
+| Correction requires a memory, Theorems 10, 11(a), (b) | | | | | it is one-to-one |
+| Number of corrections, Theorem 11(c) | • | •\* | | | it is one-to-one |
+| Bell's inequality, Theorem 13 | | | | | |
 
----
+\* A least cost for the whole of what is held, which is a weaker condition, is sufficient.
 
-## The derivation in 18 steps
+## Where the argument can be attacked
 
-The full chain from the foundational commitments to this paper's results:
+1. **The least cost.** Assumption 2 does not follow from Assumption 1, not even if every record has a positive cost (Section 2.2). It is the stronger of the two. Memories that are refreshed are a place to look for a counterexample (Section 6.5): if only the energy for refreshing is counted, the assumption fails, and it is not known whether the complete cost has a positive lower bound.
+2. **The unit of counting.** The readers, which determine what counts as one record, are fixed before anything is counted (Section 2.1). Without this the number of conditions that can be distinguished is not bounded (Section 3.1).
+3. **Persistence.** It is a property of a stock of operations. An observer with more operations may be able to undo what is irreversible here, and the order of events is then a different one (Section 5.1). A device whose records decay, however slowly, does not satisfy it if the decay is counted among the operations (Section 6.4).
+4. **Return.** It fails where two conditions become one and nothing is left that can be read, as in friction (Section 5.4). Theorem 7(b) does not apply to such systems.
+5. **The film.** The law of reversal, the independence of the grains and their two stable directions are assumptions. Grains that influence one another are not covered. The bound concerns holding records and not writing them (Section 6.3).
+6. **Bell's inequality.** The choice of the questions is assumed to be independent of the shared record (Section 8). The violation in experiments does not follow from the assumptions of the paper and is not evidence for or against a finite budget.
+7. **Novelty.** Many of the individual results are elementary or known in another form, among them those on the correction of disturbances and on shared records. The contribution lies in obtaining them from one short list of assumptions, in stating at each step which of them is used, and in the bounds for the film.
 
-**Step 1 — A1** (`check_A1`)
+## What would contradict it
 
-  A1: Finite Enforcement Capacity (THE AXIOM).
+- A film of independent grains with two stable directions that kept its records for ten years at less than 44 *k*<sub>B</sub>*T*/*K* for each, under the conditions of Section 6, would show that one of the premises of that section is wrong.
+- A bounded system in which the number of lasting records grows without limit at a fixed supply would contradict Assumption 1, if each record has at least a fixed price.
+- Records that remain readable while the cost of a further one tends to zero would contradict Assumption 2.
 
+## The formal proofs
 
-**Step 2 — MD** (`check_MD`)
+The [guide to the Lean files](Lean/README.md) lists the formal counterpart of every result. Appendix D of the supplement prints definitions and statements for comparison with the text. The formal statements differ from it in some details.
 
-  
+- The price is a real number for every finite set, and a value above *C* takes the place of an infinite price.
+- In Theorem 5 the operations are a relation between conditions, and in Theorem 13 the answers are truth values that stand for 1 and −1.
+- In Propositions D and E the volumes and barriers are given in units of *k*<sub>B</sub>*T*/*K* and *k*<sub>B</sub>*T*. In Proposition F the probabilities are those of finitely many outcomes.
+- In Proposition I(a) the disturbance is written as two steps, and in (b) as any number of steps.
 
+**Not formalized.** Theorem 13(c) is cited. Examples S4 and S8 and the remarks between the numbered results have been verified by hand only. Shannon's theorem and the existence of the code of Section 6.3 are cited, and the values 47.5, 48.7 and 76 have been computed by ordinary programs. The two lower bounds for the film are proved with all numbers in them.
 
-**Step 3 — A2** (`check_A2`)
+## Contact
 
-  
-
-
-**Step 4 — BW** (`check_BW`)
-
-  
-
-
-**Step 5 — L_epsilon_star** (`check_L_epsilon_star`)
-
-  L_epsilon*: Minimum Enforceable Distinction.
-
-
-**Step 6 — L_cost** (`check_L_cost`)
-
-  L_cost: Cost Functional Uniqueness (v3.1).
-
-
-**Step 7 — L_loc** (`check_L_loc`)
-
-  L_loc: Locality from Admissibility Physics.
-
-
-**Step 8 — NT** (`check_NT`)
-
-  NT: Non-Degeneracy Postulate.
-
-
-**Step 9 — L_nc** (`check_L_nc`)
-
-  L_nc: Non-Closure from Admissibility Physics + Locality.
-
-
-**Step 10 — L_Delta** (`check_L_Delta`)
-
-  
-
-
-**Step 11 — L_irr** (`check_L_irr`)
-
-  L_irr: Irreversibility from Admissibility Physics.
-
-
-**Step 12 — T1** (`check_T1`)
-
-  T1: Non-Closure -> Measurement Obstruction.
-
-
-**Step 13 — T_adj** (`check_T_adj`)
-
-  
-
-
-**Step 14 — T_alg** (`check_T_alg`)
-
-  T_alg: Enforcement algebra A = Alg{E_d} cannot be faithfully represented
-
-
-**Step 15 — T2** (`check_T2`)
-
-  T2: Non-Closure -> Operator Algebra on Hilbert Space.
-
-
-**Step 16 — T_Born** (`check_T_Born`)
-
-  T_Born: Born Rule from Admissibility Invariance.
-
-
-**Step 17 — Tsirelson** (`check_Tsirelson`)
-
-  
-
-
-**Step 18 — T_canonical** (`check_T_canonical`)
-
-  T_canonical: The Canonical Object (Theorem 9.16, Paper 13 Section 9).
-
-
-
-Each step is a single theorem. The dependencies form a directed acyclic graph (DAG) with no cycles; the [interactive DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/) shows multiple derivation paths to the same result, which is structural redundancy: many results are over-determined and would survive even if individual derivation steps were weakened.
-
----
-
-## Pre-empting the operational-witness objection
-
-A common objection to executable mathematical appendices is that the test-case witnesses (specific small examples used to verify the theorem) "smuggle in" the very structure being derived. For Paper 1, the canonical example is the use of $2\times 2$ Pauli matrices as concrete witnesses for the noncommutativity claim ($T_1$, $T_2$). The defense: the Pauli matrices appear *only* as the smallest concrete instance of a structure that has been proved to exist in scalar-only language (steps 1--11 in this guide). They are not assumed; they are the minimal representation of the proved structure (Frobenius's theorem then forces $\mathbb{C}$). The reviewer can re-derive the Pauli structure from the scalar argument, not the other way around.
-
----
-
-## The structural assumptions
-
-Beyond Axiom A1, this paper relies on the four PLEC components and a small set of structural regularity conditions:
-
-- **A1 (Finite Enforcement Capacity)** — at any interface, the total enforcement cost across maintained distinctions is bounded.
-- **MD (Minimum Distinction)** — every physical distinction has strictly positive enforcement cost (positive floor μ\* > 0).
-- **A2 (Argmin selection)** — the realized configuration is the argmin of cost over the admissible set.
-- **BW (Boundary Weight / Non-degeneracy)** — the cost spectrum is rich enough that the argmin is generically informative.
-
-The four are pairwise logically independent (proved in Paper 1's Technical Supplement §1 with explicit countermodels). Together they define the variational structure named the **Principle of Least Enforcement Cost (PLEC)**: *reality is the minimum-cost expression of distinction compatible with finite capacity.*
-
-_No paper-specific assumptions beyond the PLEC framework._
-
----
-
-## The identifications
-
-Several mappings between enforcement concepts and standard mathematical structures are used in the paper. They are **motivated, not deduced**, and reviewers should pay particular attention to their justification:
-
-1. **Distinction ↔ binary partition of admissible configurations.** Spencer-Brown's distinction primitive (drawing the line between *this* and *not-this*) is identified with a binary measurement / partition at an enforcement interface. Motivated, not deduced.
-
-2. **Cost ↔ resource expenditure.** The framework's $\varepsilon(d)$ functional is identified with the operational resource (energy / mass / barrier height) that maintains a distinction in any specific laboratory instance. This is a multi-resource correspondence; specific identifications appear in domain-specific papers (Paper 7 for action / Lagrangian, Paper 6 for spacetime metric, etc.).
-
-3. **Capacity bound ↔ physical scarcity.** $C(\Gamma) < \infty$ at every interface is identified with the universally observed pattern that any specific physical system supports finitely many distinguishable states (Bekenstein--Hawking, Landauer, Ashby). Motivated by these traditions; not derived from them.
-
-4. **Argmin ↔ realization.** The realized configuration at an interface is identified with the $\arg\min$ of total enforcement cost over the admissible set. This is a *locator*, not a process: nothing is doing the optimization; the argmin is what realization *means* under the framework.
-
-5. **Hilbert space ↔ minimal representation of the noncommutative enforcement algebra.** Per the Paper 1 GNS argument, complex Hilbert space appears as the *unique* representational target for the algebraic structure that finite enforcement forces. Not assumed; selected via Frobenius.
-
-These identifications are conventional rather than discovered: they are the choice that makes the framework's vocabulary and standard mathematics align. None is internally derivable.
-
----
-
-## What is *not* proved in this paper
-
-To prevent scope inflation, the following are flagged explicitly as *outside* the scope of The Enforceability of Distinction:
-
-- **Specific gauge-group derivations** belong to Paper 2; this paper assumes them as imports if cited.
-- **Specific particle content / generation count** belongs to Papers 2 and 4; not derived here.
-- **Quantitative cosmological observables** beyond what is explicitly cited belong to Papers 3 (entropy / horizon) and 6 (geometry / DESI).
-- **Quantum-gravity backreaction** is out of scope for any single paper in the current APF series; it is a future direction.
-- **Numerical mass values** (absolute scales for $m_t$, $m_b$, $m_\nu$) are open problems noted in Paper 4 and the Engine paper; not within this paper's scope.
-- **Spacetime dimension** (D = 4) is structurally derived in Paper 6 from Lovelock uniqueness; this paper assumes it where used.
-
-If a reviewer concludes that the paper claims any of the above without supplying a proof for it, the reviewer is correct that the paper does not deliver that claim — those claims belong to other papers in the series and are explicitly flagged as such.
-
----
-
-## How to falsify: attack surfaces
-
-Each falsifier below targets a specific theorem or structural assumption. The corresponding code change in `apf/core.py` is also identified; reviewers can modify the codebase and re-run `python run_checks.py` to test each surface directly.
-
-| # | Surface | Code-level test |
-|---|---------|------------------|
-| 1 | **Numerical disagreement.** A predicted observable disagrees with experiment beyond the framework's stated tolerance. | Modify the corresponding `check_*` to use the published experimental value; observe failure. |
-| 2 | **Structural redundancy collapse.** Removing one PLEC component (A1, MD, A2, BW) leaves the derivation chain intact. | Comment out the test for the removed component in `apf/core.py`; observe other downstream checks failing. |
-| 3 | **Reconstruction-program parity.** A standard quantum reconstruction (Hardy / CDP / Masanes--Müller) reaches the same conclusion with a strictly weaker assumption set. | Extract the GPT axioms used by the comparator; supply them as inputs to the relevant `apf/core.py` functions. |
-| 4 | **Composition / locality break.** A multi-interface test with one interface deliberately violating $L_{\rm loc}$ does not produce the expected falsification mode. | Modify `check_L_loc` countermodel; rerun and observe expected vs. actual behavior. |
-| 5 | **Cost-functional uniqueness fails.** An alternative cost functional satisfies all framework axioms equally well. | Replace the cost functional in `apf_utils.py`; observe whether downstream checks still pass. |
-| 6 | **Scope-creep test.** A claim attributed to this paper is shown to actually require an unstated assumption. | Trace the claim's `\coderef`s through the bank dependency chain; identify any check that exits the paper's named scope. |
-
-This is a structured threat model. If any of the surfaces fails empirically, the paper falsifies on that specific point.
-
----
-
-## Reading the code
-
-The codebase has three files in `apf/`:
-
-- **`apf/core.py`** — the 18 theorem check functions for this paper. Each function constructs a mathematical witness, verifies the theorem's claim, and returns a structured result with name, dependencies, status, and key result.
-- **`apf/apf_utils.py`** — exact arithmetic utilities (mostly `Fraction`-based; numpy/scipy where required by specific numerical lemmas).
-- **`apf/bank.py`** — registry of all check functions in this repo, plus the `run_all()` runner.
-
-Execution model: `run_checks.py` calls `bank.run_all()`, which iterates over every registered check and aggregates pass/fail/error counts. Individual checks can be invoked via `apf.bank.get_check('T_Born')()`.
-
----
-
-## Scalar-to-matrix boundary
-
-A characteristic feature of the APF program is that the early derivations use only finite sets and exact rational arithmetic (no matrices, no complex numbers, no linear algebra). Matrices first appear at the GNS construction (T2 in Paper 1), as the *minimal representation* of structure that the earlier scalar-only theorems prove must exist. Concretely in this paper: theorems 1–11 (A1 through $T_1$) use only finite sets and exact rational arithmetic. The first matrix appears at $T_2$ via the GNS construction. Reviewers can verify this stratification by inspecting `apf/core.py` — every check function before $T_2$ uses only `Fraction` types.
-
-This stratification is a deliberate methodological commitment: matrices are derived as representations of an already-proved abstract structure, not assumed as the substrate of the framework.
-
----
-
-## The complex-field justification
-
-The complex numbers as the unique admissible amplitude field is not a postulate but a derived selection (Paper 1 T2c, with proved exclusions $P_{\rm tom}$ and $P_{\rm cls}$ ruling out $\mathbb{R}$ and $\mathbb{H}$ respectively). **Paper 1 derives the complex-field selection** as theorem $T_{2c}$, with two proved exclusions: $P_{\rm tom}$ (local tomographic completeness, from $L_{\rm loc}$) eliminates $\mathbb{H}$; $P_{\rm cls}$ (closure under complex linear combinations of pure states) eliminates $\mathbb{R}$. Frobenius's theorem then establishes $\mathbb{C}$ as the unique division ring satisfying both. See `apf/core.py` for the proof witnesses.
-
----
-
-## Citation and Zenodo
-
-Use [Paper 1 v5.15](https://doi.org/10.5281/zenodo.22819512) for this published edition. The [concept DOI](https://doi.org/10.5281/zenodo.18439200) follows the work across editions.
-
----
-
-*Generated by the APF `create-repo` skill on 2026-05-05. Codebase snapshot: v7.8 (frozen 2026-05-04; 457 verify_all checks, 440 bank-registered theorems, 48 quantitative predictions).*
+No outside expert has reviewed the work yet. Corrections and questions are welcome at brooke.ethan@gmail.com or as an [issue](https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/issues) in this repository.

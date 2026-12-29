@@ -1,0 +1,1056 @@
+% APF Paper 1. The Enforceability of Distinction. Technical Supplement. Version 10.8, December 2026.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,array,longtable,enumitem,caption,needspace,placeins,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\captionsetup{font=small,labelfont=bf,labelsep=period,margin=14pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\widowpenalty10000\clubpenalty10000\emergencystretch=1.4em
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newcommand{\e}{\varepsilon}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\rec}{\operatorname{rec}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 4pt}\setlength{\floatsep}{10pt plus 3pt minus 3pt}\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.82}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyhead[R]{\small E.~S.~Brooke}\fancyfoot[C]{\thepage}
+\usepackage[hidelinks,pdftitle={The Enforceability of Distinction. Technical Supplement},pdfsubject={APF Paper 1},pdfauthor={Ethan S. Brooke}]{hyperref}
+\theoremstyle{plain}\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}\newtheorem{example}{Example}\newtheorem{condition}{Condition}
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetheorem}{S\arabic{theorem}}\renewcommand{\theproposition}{\Alph{proposition}}\renewcommand{\thedefinition}{S\arabic{definition}}\renewcommand{\theexample}{S\arabic{example}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\Gen}{\rightsquigarrow}
+\fancyhead[L]{\small\itshape APF Paper 1: The Enforceability of Distinction. Technical Supplement}
+\title{\textbf{The Enforceability of Distinction}\\[0.45em]\large Technical Supplement: Statements and Proofs\\[0.5em]\normalsize Paper~1 of the Admissibility Physics Framework}
+\author{Ethan S.~Brooke\thanks{Electronic address: brooke.ethan@gmail.com. ORCID: \href{https://orcid.org/0009-0001-2261-4682}{0009-0001-2261-4682}. \copyright\ 2026 Ethan S.\ Brooke. Licensed under CC BY~4.0.}}
+\date{\small Version 10.8, December 2026}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,breaklines=true,breakindent=1.2em,aboveskip=4pt,belowskip=6pt,xleftmargin=.8em,extendedchars=true,inputencoding=utf8,literate={√}{{$\surd$}}1 {ι}{{$\iota$}}1 {ε}{{$\varepsilon$}}1 {η}{{$\eta$}}1 {ℝ}{{$\mathbb R$}}1 {∏}{{$\prod$}}1 {ℕ}{{$\mathbb N$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∧}{{$\land$}}1 {∨}{{$\lor$}}1 {∈}{{$\in$}}1 {⊆}{{$\subseteq$}}1 {∅}{{$\varnothing$}}1 {≤}{{$\le$}}1 {≠}{{$\ne$}}1 {σ}{{$\sigma$}}1 {ℓ}{{$\ell$}}1 {×}{{$\times$}}1 {∑}{{$\sum$}}1 }
+\newcommand{\formal}[1]{\par\nopagebreak\vspace{-3pt}{\footnotesize\noindent\raggedright Lean: #1.\par}\vspace{4pt}}
+\newcommand{\kT}{k_BT}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+To maintain a distinction requires a record, and we assume that records have a price: there is a finite budget $C$, and every additional record that is held costs at least a fixed amount $\e$. This supplement contains the complete statements and proofs of what follows from these two assumptions, with every further condition stated in the theorem that uses it. The assumptions limit how many records are held at once, to $C/\e$. They do not order events. An order follows from a condition on the available operations, that none of them removes a record, whatever records cost. The gains of records then define a strict partial order and cannot be undone, and the budget limits the number of steps that make a record. If records can also be released, more of them can be made only as others are released. A step that makes no record has a way back if every operation permutes the finitely many conditions at which it makes none. In this case a change can be undone exactly when the price of what is held stays the same.
+
+We apply the theorems to a film of magnetic grains, in which budget and cost are volumes. The values are written once, the film is left alone, and it is read once. For every way of writing and reading, error-correcting codes included, we prove two lower bounds on the volume, if the grains reverse independently according to the law of Arrhenius and N\'eel. If $N$ two-valued records are to be read correctly after ten years, all of them with a probability of 99\,\%, and the attempt time is a nanosecond, the volume is at least $44N$ and at least $46.9(\sqrt N-0.13)^2$ in units of $k_BT/K$, where $K$ is the anisotropy energy per volume. An explicit code needs $48.7$ units for each of $5\times10^{13}$ records, and one grain for each record needs $76$. Correct reading at the end is a weaker requirement than that no grain reverses in the meantime. Where the latter holds with a given probability, so do the theorems on irreversibility.
+
+The reversal of a run is local: if a run and its inverse are confined to a region, the inverse restores the region exactly when the region is as the run had left it. A one-to-one correction that restores a system after every history of $N$ possible disturbances requires a memory with at least $2^N$ conditions, and this bound is attained. A finite deterministic model shows that the assumptions are consistent and that the bound on irreversible steps is attained. All numbered results except one that is cited have been verified in the proof assistant Lean~4. Quantum mechanics is not derived.
+\end{abstract}
+
+\section{Introduction}\label{sec:scope}
+
+To distinguish two things is one task, and to keep them distinguished is another. A mark must withstand disturbances, a memory must be refreshed, a copy must be stored. We ask what follows if keeping a distinction always has a price and the means are limited. The question can be asked of a notched stick, of a computer memory and of a pointer in a laboratory, and the answers hold for each of them if the assumptions do.
+
+\paragraph{Assumptions.} There are two, stated in Sec.~\ref{sec:recS}. The budget is finite, and every additional record costs at least $\e>0$. They are assumptions about the world and are not derived. A theorem uses one of them only if it says so. Only Theorems~\ref{S1}, \ref{S6}, \ref{S7} and~\ref{S11}(c) and Propositions~\ref{prop:altogether}, \ref{prop:hist} and~\ref{prop:places} do. In particular, the order of events in Theorem~\ref{S5} uses neither.
+
+\paragraph{Results.}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=1pt]
+\item \emph{Capacity} (Sec.~\ref{sec:budgetS}). A budget bounds the number of records held at once. The appendix states when costs add, and when a price is proportional to a number (Theorems~\ref{S1}--\ref{S3}).
+\item \emph{Independence} (Appendix~\ref{sec:elem}). Three properties are sufficient for the states and the budget of a whole to be those of its parts (Theorem~\ref{S4}).
+\item \emph{Irreversibility} (Sec.~\ref{sec:undoneS}). Persistent records order events, the price of what is held changes exactly in those changes that cannot be undone, and a finite budget limits their number (Theorems~\ref{S5}--\ref{S7}). Propositions~\ref{prop:states} and~\ref{prop:merge} concern the return to a state and the condition under which there is a way back.
+\item \emph{A physical setting} (Sec.~\ref{sec:physS}). For a film of magnetic grains the volume needed for $N$ records is bounded from below, for every number $N$ and every way of writing and reading, by measurable quantities (Propositions~\ref{prop:film} and~\ref{prop:many}). An explicit code comes to within 4\,\% of the bound. Proposition~\ref{prop:hist} states what a film that is disturbed at random has in common with one that is not.
+\item \emph{Reversal and correction} (Sec.~\ref{sec:reverseS}). Reversal is local, and a reversible correction of disturbances fills a memory (Theorems~\ref{S8}--\ref{S12}). No price enters except in Theorem~\ref{S11}(c).
+\item \emph{Shared records} (Sec.~\ref{sec:sharedS}). What two parties can answer if both answers depend on one common variable is limited by Bell's inequality (Theorem~\ref{S13}). No price enters.
+\item \emph{A model} (Sec.~\ref{sec:modelS}). A finite system of bits satisfies all assumptions and conditions (Theorem~\ref{S14}).
+\end{enumerate}
+
+\paragraph{Relation to earlier work.} Many of the individual statements are elementary or known in another form, and we do not claim priority for them. The contribution is to obtain them from one short list of assumptions, to state for each which of them it needs, and to carry them through quantitatively in one physical setting. How the bounds for this setting are related to known bounds for noisy channels is stated in Sec.~\ref{sec:which}.
+
+Szilard described a measurement as the establishment of a correlation that serves as a memory \cite{Szilard}. Landauer related the erasure of a memory to a generation of heat \cite{Landauer}, and Bennett showed how far a computation can proceed without erasure \cite{Bennett73,Bennett82}. There the price is attached to \emph{erasing} a record. Here it is attached to \emph{holding} one. ``Irreversible'' means in this paper that there is no way back by the available operations. It is not a statement about entropy production. Sagawa has discussed the difference in detail: an operation without a logical inverse can be carried out in a thermodynamically reversible manner \cite{Sagawa}. The energy needed to maintain a bit has been studied for particular memories \cite{Chiuchiu,Tanabe} (Sec.~\ref{sec:refresh}), and it can influence how fast a bit should be erased \cite{ChenLimmer}. Braverman, Schneider and Rojas define the memory of a system as the information that its full state carries from one time to the next \cite{Braverman}. Our budget limits the records that are held and not the information in the full state (Proposition~\ref{prop:altogether}).
+
+Persistence is a restrictive condition, and three situations lie outside it. If memory is cleared and used again, the number of records made in the course of time has no bound, as in the schedules of Thumann and Soloveichik, where checkpoints are made and removed and only their number at one time is limited \cite{Thumann}. Theorem~\ref{S7}(c) states what remains true. If a record is needed only until some event has occurred, as in the contracts that Jackson proposes for memories with several retention times \cite{Jackson}, persistence refers to this interval, and so do the conclusions. If records are maintained only with some probability, the conclusions hold with this probability (Sec.~\ref{sec:filmhist}). Further literature is cited where it is used.
+
+\paragraph{Limitations.} The assumptions are not reduced to others, and no value of $\e$ that would hold in every setting is determined. We do not say which of the arrangements that a budget allows is realized. The model of Sec.~\ref{sec:modelS} is not put forward as a description of nature. Quantum mechanics is not derived.
+
+\paragraph{Formal proofs and organization.} Below each numbered result its formal counterparts in Lean are named, and the letter in brackets denotes the file. They form the archive \lean{Paper\_1\_Lean\_files\_v10.5.zip}, in which the versions of Lean and Mathlib are fixed and which is built by the command \lean{lake build}. Table~\ref{tab:lean} in Appendix~\ref{sec:lean} assigns the files to the results, and Appendix~\ref{sec:formal} prints formal definitions and statements for comparison with the text. For the film of Sec.~\ref{sec:physS} the two lower bounds are verified with all numerical constants in them. The law of reversal is an assumption, Shannon's theorem is cited, and the values that are called numerical have been computed by ordinary programs. The numbers of the theorems agree with those of the main paper. Theorems~\ref{S2}--\ref{S4} are elementary, and the other results do not use them. They are found with their examples in Appendix~\ref{sec:elem}. Appendix~\ref{sec:names} is for readers of other papers of the series.
+
+\section{Records and their price}\label{sec:recS}
+
+\subsection{Conditions, tests and states}
+
+Let $X$ be a set of \emph{conditions} and $T$ a set of \emph{tests}, each of which is a function on $X$. The tests are those that could be made, whether or not one is made. Two conditions $x,y$ are \emph{distinguished} by $T$ if $t(x)\ne t(y)$ for some $t\in T$. Not to be distinguished is an equivalence relation, and its classes are the \emph{states}. A function on $X$ is a function of the state if and only if it has equal values on conditions that are not distinguished. The states depend on the set of tests. With more tests there may be more states and never fewer.
+If tests can be preceded by operations, conditions that are not distinguished by $T$ may be distinguished after an operation. This is excluded if $t\circ f\in T$ for every test $t$ and every operation $f$ considered.
+
+\subsection{Records}
+
+\begin{definition}[record]\label{def:recordS}
+A \emph{record} is a distinction that is maintained, in the following sense.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{It can be read.} Some test distinguishes its possible values.
+\item \emph{It can be read again.} The same test, made later, gives the same result.
+\item \emph{It lasts.} It withstands the disturbances that are considered.
+\item \emph{Its cost is complete.} Everything that serves to maintain it is counted as part of it.
+\end{enumerate}
+\end{definition}
+
+By (i) a mark that nothing can read is not a record, and by (ii) neither is a result that is used up when it is read. By (iii) it has to be said what a record is to withstand, and what is a record under quiet conditions may not be one under others. By (iv) an error-correcting code does not have a lower cost than all its parts, including the checks, the clock and the supply of blank memory.
+
+We count records and not distinctions. A record with four possible values can be asked for its first binary digit, for its second, and whether the two agree. These are three distinctions, and there is one record.
+
+\subsection{Which records are held}\label{sec:held}
+
+A possible record is specified before any history is considered, by a \emph{reader}. This is a test $\rho_i$ that shows one of the possible values, or shows that there is none. In the condition $x$ the record $(i,v)$ \emph{is held} if $\rho_i(x)$ is the value $v$, and $\rec(x)$ is the set of the records that are held. A record is thus identified by what can be read from the condition, and not by how it came about. Where only the number of records matters, we also call the reader a record.
+\begin{itemize}[itemsep=1pt]
+\item \emph{Presence.} That a record is present is the result of a test, since the reader has a result for its absence. An observer with fewer tests can compute which records are held if and only if conditions that these tests do not distinguish hold the same records. A magnetic grain has no result for ``not written''. Then either one direction is agreed to be blank, as in Sec.~\ref{sec:filmhist}, or a further record states which grains have been written.
+\item \emph{Repeated writing.} $\rec(x)\subseteq\rec(y)$ states that every reader that shows a value at $x$ shows the same value at $y$. To write the same value again changes nothing. To write another value releases one record and makes another.
+\item \emph{Change of the encoding.} An operation may move a value from one place to another. If there is a reader for each place, a record is released and another is made. If one reader examines both places, the record is kept. Either choice is possible, and the number of records made depends on it. It belongs to the setting and precedes the counting. If the readers are changed together with the carrier, the same records are held.
+\end{itemize}
+\formal{\lean{held}, \lean{can\_be\_decided}, \lean{kept\_exactly\_when}, \lean{moved\_or\_kept}, \lean{the\_readers\_go\_along} (B)}
+
+\subsection{The price}
+
+Fix a setting, that is, what is available and what has to be withstood. For a finite set $A$ of records let $W(A)$ be the set of ways to hold all records of $A$ at the same time, and let each way have a cost, a real number not less than $0$. The \emph{price} of $A$ is
+\begin{equation}\label{eq:price}
+J(A)=\inf\{\text{cost of }w: w\in W(A)\},\qquad J(\varnothing)=0 .
+\end{equation}
+If there is no way to hold $A$, we put $J(A)=\infty$. The convention $J(\varnothing)=0$ states that nothing has to be spent if nothing is held.
+\begin{itemize}[itemsep=1pt]
+\item The price belongs to a task in a setting and is not a property of the state. If a mark can be held by one clamp or by two, the same state is held at the cost $1$ or at the cost $2$. The price is $1$, and a test of the mark does not show what is spent.
+\item The infimum need not be attained, and no theorem below assumes that it is.
+\item The price need not be additive. For sets $A$ and $B$ without a common record, the difference
+\begin{equation}\label{eq:delta}
+\Delta(A,B)=J(A\cup B)-J(A)-J(B)
+\end{equation}
+can have either sign. If two records cost $2$ each and share a support that costs $1$, they cost $3$ together, and $\Delta=-1$. If holding both requires one further unit, $\Delta=1$.
+\end{itemize}
+
+\begin{assumption}[finite budget]\label{A1S}
+There is a finite number $C$, the \emph{budget}, such that $J(A)\le C$ for every finite set $A$ of records that is held at one time. A finite set $A$ of records with $J(A)\le C$ is called \emph{admissible}.
+\end{assumption}
+\begin{assumption}[least cost]\label{MDS}
+There is a number $\e>0$ such that $J(A\cup\{r\})\ge J(A)+\e$ whenever $r\notin A$ and $A\cup\{r\}$ is admissible.
+\end{assumption}
+\formal{\lean{Floor} (W)}
+
+Assumption~\ref{A1S} follows if no more than $C$ is ever spent, since $J(A)$ is not greater than the cost of any way to hold $A$. That a set is admissible is a condition on its price and does not state that the set can be held. If the infimum in \eqref{eq:price} is not attained and $J(A)=C$, every way to hold $A$ costs more than $C$. No theorem below uses the converse of the assumption, that every admissible set can be held.
+
+The second assumption is the stronger one, and it does not follow from the first together with positive costs.
+\begin{example}[no least cost]\label{ex:zeno}
+Let the $i$th record cost $2^{-i}$, for $i=1,2,\dots$, and let prices add. Every record has a positive cost, the budget is $1$, and there are admissible sets with any finite number of records, since $\sum_{i\le n}2^{-i}=1-2^{-n}$. Assumption~\ref{A1S} is satisfied, and Assumption~\ref{MDS} fails for every $\e$.
+\end{example}
+\formal{\lean{without\_a\_least\_cost} (O)}
+
+Both assumptions have a physical motivation, and neither is derived from it. Bekenstein has argued that the entropy of a bounded system of given size and energy is limited \cite{Bekenstein}. This is a reason to expect a finite budget and is not used in a proof. The cost $\e$ should not be identified with Landauer's bound, which concerns the heat generated when an unknown bit is erased at a given temperature.
+
+\section{Bounds from a finite budget}\label{sec:budgetS}
+
+\subsection{The number of records}
+
+\begin{theorem}[counting]\label{S1}
+Let Assumptions~\ref{A1S} and~\ref{MDS} hold.
+\begin{enumerate}[label=(\alph*)]
+\item If $A$ and $D$ have no record in common and $A\cup D$ is admissible, then $J(A\cup D)\ge J(A)+\e|D|$. In particular, every subset of an admissible set is admissible.
+\item If $B$ is admissible, then $\e|B|\le J(B)$ and $|B|\le C/\e$.
+\item If, moreover, each record in $B$ has two possible values, and $N$ conditions are distinguished by the values of the records in $B$, then $N\le2^{|B|}$, and hence $\log_2N\le|B|\le C/\e$.
+\item Parts (b) and (c) hold if Assumption~\ref{MDS} is replaced by the weaker condition that
+\begin{equation}\label{eq:whole}
+J(A)\ge\e\,|A|\qquad\text{for every admissible set }A .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By induction on $|D|$. For $D=\varnothing$ there is nothing to show. Let $D=D'\cup\{r\}$ with $r\notin D'$. Then $r\notin A\cup D'$, and $A\cup D=(A\cup D')\cup\{r\}$ is admissible. By Assumption~\ref{MDS}, $J(A\cup D')+\e\le J(A\cup D)\le C$. Hence $A\cup D'$ is admissible, and by the induction hypothesis $J(A)+\e|D'|\le J(A\cup D')$. Add $\e$ on both sides. (b) Put $A=\varnothing$ in (a) and use $J(\varnothing)=0$. (c) The records in $B$ together have $2^{|B|}$ possible values, and different conditions have different values. (d) From \eqref{eq:whole}, $\e|B|\le J(B)\le C$.
+\end{proof}
+\formal{\lean{each\_new\_record\_is\_paid}, \lean{theorem1} (W); \lean{how\_many\_can\_be\_told\_apart} (C); \lean{counted\_on\_the\_whole}, \lean{the\_whole\_does\_not\_give\_each} (G)}
+
+Part (a) is the form to use for a task. If a task cannot be carried out without $k$ records that are not yet held, the price of what is held after it exceeds the price before by at least $k\e$.
+This compares prices. The amount that is actually spent need not increase by as much, if more was spent before than was necessary.
+
+Condition \eqref{eq:whole} concerns the whole of what is held. It follows from Assumption~\ref{MDS} by (b), and it is weaker. If one record costs $2$ and any larger number of them $1$ each, \eqref{eq:whole} holds with $\e=1$, and a second record costs nothing. The condition can be established where the cost of one additional record is not known, for instance when records share their support or are encoded together (Sec.~\ref{sec:filmall}).
+
+\begin{example}[records and distinctions]\label{ex:256}
+Let prices add, let each of three records cost $\e$, let $C=3\e$, and let all eight patterns of their values occur. There are $2^{8}=256$ functions of the pattern with the values yes and no, including the two that are constant. Each can be evaluated from the three records, and none requires that a further record be held. In general $n$ records determine $2^{2^n}$ such functions.
+\end{example}
+\formal{\lean{questions\_that\_go\_by\_the\_records} (C)}
+
+In part (c) the set $B$ is fixed. If different conditions hold different records, it is also informative which records are held.
+
+\begin{proposition}[conditions with different records]\label{prop:altogether}
+\begin{enumerate}[label=(\alph*)]
+\item Let there be $M$ possible records with two values each, and let at most $k$ of them be held at a time. The number of conditions that differ in which records are held, or in their values, is at most
+\begin{equation}
+\sum_{j=0}^{k}\binom Mj\,2^{j},
+\end{equation}
+and this number is attained. Under Assumptions~\ref{A1S} and~\ref{MDS} one may take for $k$ the largest integer that does not exceed $C/\e$.
+\item If the number of possible records is not limited, there is no such bound. Let condition $i$ hold the single record $r_i$, for $i=1,2,\dots$, and let $J(A)=\e|A|$ and $C=\e$. Both assumptions are satisfied, and no two conditions hold the same record.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) A condition is described by a set $B$ of records with $|B|\le k$ and by one of the $2^{|B|}$ values of $B$. There are $\binom Mj$ sets with $j$ members. The second statement is Theorem~\ref{S1}(b). (b) is immediate.
+\end{proof}
+\formal{\lean{how\_many\_altogether}, \lean{and\_that\_many}, \lean{one\_record\_each} (H)}
+
+If the number of possible records is not limited, the two assumptions therefore imply no bound on the number of conditions that records distinguish.
+
+What counts as one record, and how many values it can have, belongs to the setting and not to the theorems. If record $r$ has $d_r$ possible values, the factor $2^{|B|}$ in Theorem~\ref{S1}(c) is replaced by $\prod_{r\in B}d_r$, and if the number of values is not limited, neither is the number of conditions. In an application the unit of record therefore has to be fixed before anything is counted. Section~\ref{sec:physS} gives a case in which this is done by the physics of the medium.
+
+\setcounter{theorem}{4}
+\section{Irreversibility}\label{sec:undoneS}
+
+\subsection{Records and the order of events}
+
+Let $S$ be a set of conditions. The available operations are given by a relation $x\to y$: some available operation leads from $x$ to $y$. Let $x\Gen y$ mean that $y$ is \emph{reached} from $x$ by finitely many available operations, or by none. If $x\Gen y$, the change from $x$ to $y$ \emph{can be undone} if also $y\Gen x$. The way back may be a different one for every $x$ and $y$. From Sec.~\ref{sec:reverseS} on we use the stronger notion of an \emph{inverse}, one operation that leads back from every result. In the condition $x$ the finite set $\rec(x)$ of records is held (Sec.~\ref{sec:held}). Where Assumption~\ref{A1S} is made, $\rec(x)$ is thus admissible for every condition $x$ that is considered.
+\begin{enumerate}[label=(K\arabic*),leftmargin=3em]
+\item \emph{Persistence.} If $x\to y$, then $\rec(x)\subseteq\rec(y)$.
+\item \emph{Return.} If $x\to y$ and $\rec(y)=\rec(x)$, then $y\Gen x$.
+\end{enumerate}
+
+\begin{theorem}[records and undoing]\label{S5}
+Let \emph{(K1)} hold.
+\begin{enumerate}[label=(\alph*)]
+\item If $x\Gen y$, then $\rec(x)\subseteq\rec(y)$. If also $\rec(y)\ne\rec(x)$, the change cannot be undone.
+\item If \emph{(K2)} holds as well and $x\Gen y$, the change can be undone if and only if $\rec(y)=\rec(x)$.
+\item Call $y$ \emph{later} than $x$ if $x\Gen y$ and $\rec(y)\ne\rec(x)$. This relation is a strict partial order on $S$.
+\item If \emph{(K2)} holds as well, $y$ is later than $x$ if and only if $x\Gen y$ and not $y\Gen x$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The first statement is proved by induction along the run. If also $y\Gen x$, then $\rec(y)\subseteq\rec(x)$, and the two sets are equal. (b) One direction is (a). For the other, let the run be $x=x_0\to x_1\to\dots\to x_n=y$ with $\rec(y)=\rec(x)$. The sets $\rec(x_i)$ increase from $\rec(x)$ to $\rec(x)$, so that all are equal, and by (K2) $x_{i+1}\Gen x_i$ for each $i$. (c) Nothing is later than itself. If $y$ is later than $x$ and $z$ later than $y$, then $x\Gen z$ and $\rec(x)\subsetneq\rec(y)\subsetneq\rec(z)$. (d) follows from (b).
+\end{proof}
+\formal{\lean{records\_stay}, \lean{a\_new\_record\_is\_not\_undone}, \lean{undone\_exactly\_when}, \lean{later\_is\_an\_order}, \lean{later\_or\_undone} (W); \lean{later\_is\_no\_way\_back} (H)}
+
+The order rests on two things, which records are held and which conditions are reached from which. No price enters. In terms of the graph with an arrow for every $x\to y$, (K1) implies that all conditions of a strongly connected component hold the same records, and (K2) that an arrow from one component to another always makes a record. The order is then that of the components. Two conditions whose sets of records are nested need not be ordered. In the definition of (c) no clock is used. Part (d) shows that under (K1) and (K2) it agrees with the definition used in Paper~50 of this series \cite{P50}, where ``later'' means reached without a way back.
+
+(K1) is a statement about the available operations. A record can be undone in principle if everything that carries it is returned to its initial condition, and (K1) states that the available operations do not accomplish this. The order is therefore relative to a set of operations. It is obtained from a relation of reachability that is given, and it is not a causal order of events in space-time.
+
+The theorem speaks of conditions. A way back to a condition returns everything, also what no test shows. The notion that can be checked by tests is the return to a \emph{state}, that is, to some condition that is not distinguished from the first. It is well defined if the operations act on states.
+\begin{proposition}[states]\label{prop:states}
+Let the available operations be maps, let $t\circ f$ be a test for every test $t$ and every operation $f$, and let conditions that are not distinguished hold the same records. Let \emph{(K1)} hold.
+\begin{enumerate}[label=(\alph*)]
+\item If $x\Gen y$ and $x'$ is in the state of $x$, then $x'\Gen y'$ for some $y'$ in the state of $y$.
+\item If $x\Gen y$ and $\rec(y)\ne\rec(x)$, no condition in the state of $x$ is reached from $y$.
+\item Suppose that from $f(x)$ some condition in the state of $x$ is reached whenever an operation $f$ makes no record at $x$. Then, if $x\Gen y$, some condition in the state of $x$ is reached from $y$ if and only if $\rec(y)=\rec(x)$.
+\end{enumerate}
+\end{proposition}
+The proof, by induction along the run, is in Appendix~\ref{sec:proofmany}.
+\formal{\lean{operations\_act\_on\_states}, \lean{not\_back\_to\_the\_state}, \lean{back\_to\_the\_state\_exactly\_when} (S)}
+
+Theorems~\ref{S5}--\ref{S7} thus hold with states in place of conditions, and the hypothesis in (c) is weaker than (K2). Which changes can be undone in this sense depends on the tests and on the operations. More operations can only add ways back, and more tests can only remove them. If a test cannot be made after an operation, conditions in one state may lead to different states, and the return to a state is not a matter of the state alone. Theorems~\ref{S8}--\ref{S11} concern conditions.
+
+\begin{theorem}[cost of a change]\label{S6}
+Let Assumptions~\ref{A1S} and~\ref{MDS} and \emph{(K1)} hold, and let $c(x,y)=J(\rec(y))-J(\rec(x))$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $x\Gen y$. If $\rec(y)=\rec(x)$, then $c(x,y)=0$, and otherwise $c(x,y)\ge\e$. Always $c(x,y)+c(y,z)=c(x,z)$.
+\item If \emph{(K2)} holds as well and $x\Gen y$, the change can be undone if and only if $c(x,y)=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) If $\rec(y)\ne\rec(x)$, then $D=\rec(y)\setminus\rec(x)$ is not empty and $\rec(y)=\rec(x)\cup D$. By Theorem~\ref{S1}(a) $c(x,y)\ge\e|D|\ge\e$. The other statements are immediate. (b) By (a), $c(x,y)=0$ if and only if $\rec(y)=\rec(x)$. Apply Theorem~\ref{S5}(b).
+\end{proof}
+\formal{\lean{what\_a\_change\_costs}, \lean{undone\_exactly\_when\_it\_is\_free} (C)}
+
+Under the conditions stated the price changes exactly where there is no way back. The price is not the reason for this. That there is no way back follows from (K1) alone, and the price changes because a record has been made. The cost meant is the difference $c(x,y)$ of two prices. It is not the work, the heat or the entropy production of the change. No least cost is assigned to a change that makes no record, and a system can pass through its conditions without end at a constant price.
+
+A \emph{history} is a sequence $x_0\Gen x_1\Gen x_2\Gen\cdots$ of chosen conditions, and a \emph{step} is the transition from one of them to the next. A step may consist of many operations. The next theorem counts the steps that make a record. It does not measure time, and it does not count elementary physical events.
+
+\begin{theorem}[number of steps that make a record]\label{S7}
+Let Assumptions~\ref{A1S} and~\ref{MDS} and \emph{(K1)} hold, and let $x_0\Gen x_1\Gen x_2\Gen\cdots$ be an infinite history.
+\begin{enumerate}[label=(\alph*)]
+\item The set of $i$ for which $\rec(x_{i+1})\ne\rec(x_i)$ is finite and has at most
+\begin{equation}
+\left\lfloor\frac{C-J(\rec(x_0))}{\e}\right\rfloor
+\end{equation}
+members. None of these steps can be undone.
+\item If \emph{(K2)} holds as well, all other steps can be undone. At most $C/\e$ steps of the history therefore cannot be undone, and there is an $n$ such that all steps with $i\ge n$ can be undone.
+\item For this part neither \emph{(K1)} nor Assumption~\ref{MDS} is needed. Let $(x_i)$ be any sequence of conditions, and let Assumption~\ref{A1S} and \eqref{eq:whole} hold. Let $m_n=\sum_{i<n}|\rec(x_{i+1})\setminus\rec(x_i)|$ be the number of records made up to $x_n$, and $l_n=\sum_{i<n}|\rec(x_i)\setminus\rec(x_{i+1})|$ the number of those released. Then
+\begin{equation}
+m_n\le\frac C\e-|\rec(x_0)|+l_n .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Theorem~\ref{S6}(a) the price increases by at least $\e$ at each of these steps and never decreases. If there were $k$ of them before some step $n$, then $k\e\le J(\rec(x_n))-J(\rec(x_0))\le C-J(\rec(x_0))$. The last statement is Theorem~\ref{S5}(a). (b) is Theorem~\ref{S5}(b), and $J(\rec(x_0))\ge0$. (c) $|\rec(x_0)|+m_n=l_n+|\rec(x_n)|$ by induction on $n$, and $|\rec(x_n)|\le C/\e$ by Theorem~\ref{S1}(d).
+\end{proof}
+\formal{\lean{steps\_that\_make\_a\_record}, \lean{and\_there\_are\_no\_others} (P); \lean{the\_steps\_that\_cannot\_be\_undone}, \lean{after\_the\_last} (W); \lean{to\_go\_on\_it\_has\_to\_forget}, \lean{steps\_counted\_on\_the\_whole} (G)}
+
+The bound in (b) is attained in the model of Sec.~\ref{sec:modelS} (Proposition~\ref{prop:corrects}(c)). Records that are held at the start reduce the number of further ones.
+The theorem does not exclude motion without end. It excludes an unlimited number of steps that make a record. Where such a number occurs, one of the premises fails: the budget is not fixed, or records are lost, or there is no least cost that is the same for all records. Part (a) says nothing of steps that make no record and nevertheless have no way back. These are excluded only by (K2).
+
+Part (c) states what remains if memory is cleared and used again. Records can be made without end, but only as others are released: if $m_n$ has no bound, neither has $l_n$. If no record is released, (c) bounds the number of steps that make a record by $C/\e-|\rec(x_0)|$, and only a least cost for the whole is needed.
+
+\subsection{When the condition of return holds}\label{sec:returnS}
+
+Condition (K2) can be established from properties of the operations that do not refer to undoing.
+
+\begin{proposition}[way back, and where records are made]\label{prop:merge}
+Let the available operations be maps $f:S\to S$ with $\rec(x)\subseteq\rec(f(x))$ for all $x$.
+\begin{enumerate}[label=(\alph*)]
+\item For each $f$ let $S_f=\{x:\rec(f(x))=\rec(x)\}$ be the set of conditions at which $f$ makes no record. If every $S_f$ is finite, and every $f$ maps $S_f$ to itself and is one-to-one on it, then \emph{(K2)} holds.
+\item If $S$ is finite and $f$ is one-to-one, then $f$ makes no record at any condition. An operation on finitely many conditions that makes a record therefore takes two different conditions to the same one.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) On $S_f$ the map $f$ is a permutation of a finite set. For $x\in S_f$ there is an $m\ge1$ with $f^m(x)=x$, and $f^{m-1}$ leads from $f(x)$ back to $x$. (b) If $f$ is one-to-one on the finite set $S$, there is again an $m\ge1$ with $f^m(x)=x$. Then $\rec(x)\subseteq\rec(f(x))\subseteq\dots\subseteq\rec(f^m(x))=\rec(x)$, so that all these sets are equal.
+\end{proof}
+\formal{\lean{where\_there\_is\_a\_way\_back}, \lean{one\_to\_one\_makes\_no\_record}, \lean{a\_record\_merges\_two}, \lean{with\_no\_end\_of\_conditions} (P)}
+
+Part (a) has three hypotheses: that $S_f$ is finite, that $f$ is one-to-one on it, and that $f$ does not lead out of it. The third cannot be omitted.
+\begin{example}[no way back without a record]\label{ex:abc}
+Let one operation take $a$ to $b$, $b$ to $c$ and $c$ to $c$, and let a record be held in $c$ only. No record is made at $a$ and at $c$, and the operation is one-to-one on $\{a,c\}$. The step from $a$ to $b$ makes no record, and nothing leads back to $a$. The operation leads out of $\{a,c\}$.
+\end{example}
+\formal{\lean{it\_has\_to\_stay\_among} (P)}
+
+The third hypothesis is satisfied by an operation that makes no record anywhere, since then $S_f=S$, and by an operation that at each condition either makes a record or changes nothing. The operations on the film of Sec.~\ref{sec:filmhist} are of these two kinds, and so are the queries of the model of Sec.~\ref{sec:modelS}. The way back can consist of very many steps. That a change can be undone states what is possible with the available operations, and not how long it takes.
+
+By (b), records that persist are not made by reversible operations on finitely many conditions. If a closed system is described completely by such operations, no record is made in this description. Records are made where an available operation takes two conditions to one. This is the counterpart, for the making of a lasting record, of what Landauer observed for its erasure. If the underlying dynamics is one-to-one on finitely many conditions, (K1) can only be a condition on the operations that are available. That the number of conditions is finite cannot be omitted. On the natural numbers the map $x\mapsto x+1$ is one-to-one, and with $\rec(x)=\{0,\dots,x-1\}$ it makes a record at every step.
+
+The condition of return fails where two conditions become one and nothing is left that can be read, as in friction. Theorem~\ref{S7}(a) applies to such systems, and (b) does not.
+
+\section{A physical setting: magnetic grains}\label{sec:physS}
+
+We now describe a setting in which the unit of record, the disturbances, the budget and the least cost are fixed by measurable quantities before any history is considered (Table~\ref{tab:film}). The cost of a particular design is easily computed. A least cost is a statement about every design. We prove two of them, one for every number of records and a sharper one for large numbers, and compare them with an explicit code.
+
+Three requirements have to be kept apart.
+\begin{enumerate}[label=(R\arabic*),leftmargin=3em,itemsep=1pt]
+\item \emph{Correct reading.} At the end of the time $\tau$ the values can be recovered from the directions that are found then.
+\item \emph{No reversal.} No grain reverses by itself at any moment of the time $\tau$.
+\item \emph{Persistence}, which is condition (K1). No available operation removes a record.
+\end{enumerate}
+(R1) and (R2) are events, and each has a probability. If one grain holds each record, (R2) implies (R1). (R3) is a property of a set of operations, and neither a time nor a probability occurs in it. The lower bounds require (R1) only. Section~\ref{sec:filmhist} states what follows for (R3) from (R2).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{The setting of Sec.~\ref{sec:physS}.}\label{tab:film}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}p{3.75in}>{\raggedright\arraybackslash}p{1.1in}@{}}
+\toprule Item & Choice & Standing\\\midrule
+Record & a value $0$ or $1$ that can be recovered after the time $\tau$, (R1) & definition\\
+Holding time & $\tau=10$ years & prescribed\\
+Disturbance & thermal reversal of grains at $T=300$\,K, independent for each grain, at the rate $\tau_0^{-1}e^{-E/\kT}$ for the barrier $E\le KV$, with $\tau_0\le10^{-9}$\,s & assumed law; $T$, $E$, $\tau_0$ can be measured\\
+Architecture & grains, rule of writing and rule of reading fixed before the values are known; written once, left alone during $\tau$, read once & prescribed\\
+Writing & any rule, also with the use of chance & every one allowed\\
+Reading & any function of the directions of all grains at the time $\tau$, and of nothing else & every one allowed\\
+Tolerated failure & all $N$ records are read correctly with a probability of at least $1-\eta$, in the mean over their $2^N$ values, $\eta=1\,\%$ & prescribed\\
+Cost; budget $C$ & volume of the grains used; volume of magnetic material in the film & measured, in m$^3$\\
+Least cost $\e$ & $44\,\kT/K$ for each record & proved (Prop.~\ref{prop:film})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{One grain for each record}\label{sec:filmone}
+
+A grain of volume $V$ with uniaxial anisotropy $K$ has two stable directions of magnetization, separated by an energy barrier of at most $KV$. Here $K$ comprises the whole uniaxial anisotropy, including the part that is due to the shape of the grain. The barrier has this value if the magnetization turns uniformly, and it is lower if the reversal proceeds in another way, for instance by the motion of a domain wall \cite{Mihajlovic}. Without an applied field the magnetization reverses in each direction at the rate $\tau_0^{-1}e^{-E/\kT}$, according to the law of Arrhenius and N\'eel \cite{Weller}.
+
+In the simplest design one grain holds one record, whose value is the direction of its magnetization, and $E=KV$. The probability that a grain reverses during the time $\tau$ is $1-\exp(-(\tau/\tau_0)e^{-KV/\kT})$. It is at most $\delta$ if and only if
+\begin{equation}\label{eq:grain}
+V\ge\frac{\kT}{K}\,\ln\frac{\tau}{\tau_0\,\ln\frac1{1-\delta}} .
+\end{equation}
+The criterion $KV>60\,\kT$, which is used for storage over ten years \cite{Weller,Evans}, corresponds to $\delta\approx3\times10^{-9}$. For $K=10^7$\,J/m$^3$, a value for iron platinum \cite{Evans}, a film with an area of $1$\,cm$^2$ and a thickness of $10$\,nm contains $4\times10^{13}$ grains of this size, and about $10^5$ of them reverse during the ten years. For (R2) with a probability of at least $1-\eta$, $\delta=\eta/N$ is sufficient if there are $N$ grains. For $\eta=1\,\%$ and the largest $N$ that fits into this film one finds
+\begin{equation}\label{eq:76}
+V\ge76\,\frac{\kT}{K}=3.1\times10^{-26}\ \mathrm{m}^3,\qquad N\le3.2\times10^{13}.
+\end{equation}
+Requirement (R1) is weaker than (R2), since a grain that has reversed twice is read correctly. For one grain per record the difference in $V$ is less than $0.01\,\kT/K$.
+
+This is the cost of one design. It is not yet a least cost, since the price \eqref{eq:price} is an infimum over all ways to hold the records. A record can be spread over several smaller grains, several records can share grains, and an error-correcting code can restore what has been lost.
+
+\subsection{Every way of writing and reading}\label{sec:filmall}
+
+Let a film consist of $M$ grains with volumes $V_i$ and barriers $E_i\le KV_i$. After the time $\tau$ grain $i$ is found reversed with the probability
+\begin{equation}\label{eq:flip}
+p_i=\tfrac12\bigl(1-e^{-u_i}\bigr),\qquad u_i=R\,e^{-E_i/\kT},\qquad R=\frac{2\tau}{\tau_0},
+\end{equation}
+independently for each grain. If $E_i<\kT$, the law of reversal does not apply. Such a grain does not keep a direction, and we take it to be found in either direction equally often, $p_i=\frac12$. The grains may have different attempt times. Then $\tau_0$ is the longest of them, and $p_i$ is at least the value \eqref{eq:flip}. A \emph{way to hold $N$ records} with two values each is a rule that assigns to each of the $2^N$ possible values of the records a distribution of probability over the directions of the grains, together with a function that assigns values of the records to the directions found at the time $\tau$. One grain for each record, repetition, and every error-correcting code are of this form. The restrictions are those of Table~\ref{tab:film}: the way is fixed in advance, nothing is done to the film during the time $\tau$, and the reader has no information about the values from elsewhere. We write $\ell=\ln R$ and $\lambda=\log_2\frac1{1-\eta}$. For ten years and a nanosecond $\ell=40.99$, and for $\eta=1\,\%$ $\lambda=0.0145$.
+
+\begin{proposition}[least cost for every way]\label{prop:film}
+Let $R\ge10^{16}$ and $E_i\le KV_i$ for all $i$. If, in the mean over the values of the records, all $N$ records are read correctly with a probability of at least $1-\eta$, where $\eta<1$, then
+\begin{equation}\label{eq:film}
+\sum_{i=1}^MV_i\ \ge\ (\ell+4)\,\frac{\kT}{K}\,(N-\lambda).
+\end{equation}
+For $R\ge6\times10^{17}$ and $\eta\le1\,\%$ the volume is therefore at least $44\,(\kT/K)\,N$.
+\end{proposition}
+\begin{proof}
+Since $p_i\le\frac12$, given directions are found at the time $\tau$ with a probability of at most $\prod_i(1-p_i)$, whatever was written. For each of the $2^M$ possible findings the reader names one of the $2^N$ values. Hence the probabilities of being read correctly, summed over the $2^N$ values, are at most $2^M\prod_i(1-p_i)$. Division by $2^N$ gives
+\begin{equation}\label{eq:reader}
+1-\eta\ \le\ 2^{-N}\prod_iq_i,\qquad q_i=2(1-p_i),\qquad\text{that is,}\qquad N-\lambda\le\sum_i\log_2q_i .
+\end{equation}
+If $E_i<\kT$, then $q_i=1$, and the grain contributes nothing. Otherwise $q_i\le1+e^{-u}$ with $u=Re^{-x}$ and $x=E_i/\kT\ge1$. It remains to show that $1+e^{-u}\le2^{x/L}$ for $L=\ell+4$. Let $s=L-x$, so that $u=e^{s-4}$. The case $s\le0$ is clear. If $0<s\le6$, then $e^{s-1}\ge s$ gives $u\ge0.0497\,s$, and $e^{-u}\le1/(1+u)\le1-0.034\,s\le2^{x/L}-1$, because $L\ge40.8$. If $s>6$, then $u>1+s$ and $e^{-u}\le1/(1+u+\frac12u^2)\le\frac1{2(1+s)}\le\frac{x\ln2}{x+s}\le2^{x/L}-1$. For the last statement, $\ell+4\ge44.8$ and $\lambda\le\frac1{60}$.
+\end{proof}
+\formal{\lean{no\_reader\_does\_better} (E); \lean{no\_reader\_does\_better\_in\_a\_field} (F); \lean{what\_a\_grain\_gives\_at\_any\_time}, \lean{every\_way\_costs\_at\_any\_time}, \lean{at\_least\_44\_each} (V)}
+
+The proposition is the condition \eqref{eq:whole} for the price in this setting, with $\e=44\,\kT/K$. By Theorem~\ref{S1}(d) a film of volume $C$ holds at most $C/\e$ records, in whatever way they are held. Shared support, spare capacity and joint encoding are among the ways over which the infimum is taken. The devices that write and read are not counted. If they were, the cost could only be greater. We do not claim Assumption~\ref{MDS} for this price. The cost of one additional record, given others, may be smaller than $\e$, and Theorems~\ref{S1}(d) and~\ref{S7}(c) do not need it.
+
+In \eqref{eq:reader} each finding is represented by its most probable origin alone. A sharper bound uses a moment of the probabilities. For $0\le p\le\frac12$ let
+\begin{equation}\label{eq:cap}
+\kappa(p)=1+p\log_2p+(1-p)\log_2(1-p),
+\end{equation}
+the capacity of a channel that inverts a binary digit with the probability $p$.
+
+\begin{proposition}[many records]\label{prop:many}
+In the setting \eqref{eq:flip}, if all $N$ records are read correctly with a probability of at least $1-\eta$, in the mean over their values, where $0\le\eta<1$, then
+\begin{equation}\label{eq:roots}
+\sqrt N\ \le\ \sqrt{\textstyle\sum_i\kappa(p_i)}+\sqrt\lambda .
+\end{equation}
+If $R\ge10^{16}$ and $E_i\le KV_i$ for all $i$, then also
+\begin{equation}\label{eq:many}
+\sqrt N\ \le\ \sqrt{\frac{K}{(\ell+6)\,\kT}\sum_iV_i}+\sqrt\lambda .
+\end{equation}
+\end{proposition}
+\begin{proof}[Outline of the proof]
+Let $a>1$. The convexity of $z\mapsto z^a$, applied to the findings and to the writings, gives $N\le\sum_i\kappa_a(p_i)+\frac a{a-1}\lambda$ with $\kappa_a(p)=1+\frac1{a-1}\log_2(p^a+(1-p)^a)$. With $1-2p=\tanh w$ the inequality $\kappa_a(p)\le a\,\kappa(p)$ follows from the concavity of $\tanh$. Hence $N\le aI+\frac a{a-1}\lambda$ for all $a>1$, with $I=\sum_i\kappa(p_i)$, and the infimum of the right side is $(\sqrt I+\sqrt\lambda)^2$. This is \eqref{eq:roots}. For \eqref{eq:many} it remains to show that $(\ell+6)\,\kappa(p_i)\le E_i/\kT$, which is a numerical estimate. The proof is given in Appendix~\ref{sec:proofmany}.
+\end{proof}
+\formal{\lean{one\_moment}, \lean{a\_moment\_of\_a\_grain}, \lean{for\_every\_order}, \lean{as\_near\_as\_a\_code\_can\_come} (L); \lean{what\_a\_grain\_carries}, \lean{many\_records} (V)}
+
+If $N\ge\lambda$, \eqref{eq:many} states that $\sum V_i\ge(\ell+6)(\kT/K)(\sqrt N-\sqrt\lambda)^2$. For ten years, a nanosecond and $\eta=1\,\%$ this is $46.98\,(\sqrt N-0.121)^2$. With the constants not rounded, it exceeds \eqref{eq:film} from $N=31$ on and $46N$ from $N=131$ on.
+
+A random choice that the writer and the reader share does not improve the bounds, if it is made before the writing and independently of the values and of the disturbances. For at least one outcome of this choice the values are read correctly with at least the mean probability, and the bounds apply to the way that belongs to this outcome.
+
+\subsection{The best value, and an explicit code}\label{sec:close}
+
+\emph{The best value for many records.} For given $R$ let
+\begin{equation}\label{eq:best}
+c^*=\min_{x\ge1}\frac x{\kappa(p(x))},\qquad p(x)=\tfrac12\bigl(1-\exp(-R\,e^{-x})\bigr).
+\end{equation}
+By definition $\kappa(p_i)\le x_i/c^*$ for every grain, and with \eqref{eq:roots} the volume is at least $c^*(\kT/K)(\sqrt N-\sqrt\lambda)^2$ if $N\ge\lambda$, also if the grains are not alike. Conversely, Shannon's coding theorem \cite{Shannon} for equal grains that have the minimizing barrier, with $E=KV$ and the attempt time $\tau_0$, states that for every $\eta>0$ and every $\delta>0$ the volume $(c^*+\delta)(\kT/K)N$ is sufficient if $N$ is large enough. For every fixed $\eta$ with $0<\eta<1$, $c^*\kT/K$ is therefore exactly the limit of the least volume for each record. For ten years and a nanosecond, numerical minimization gives $c^*=47.48$, at the barrier $46.3\,\kT$ and $p=0.24\,\%$. The proved constant $\ell+6=46.99$ is $1\,\%$ smaller.
+
+\emph{An explicit code.} For all $m$ and $t$ with $mt<2^m-1$ there is a binary code of length $2^m-1$ with at least $2^m-1-mt$ digits of information that corrects any $t$ errors \cite{BCH}. We divide the $N$ records into blocks, encode each block with a code of this kind, shortened if necessary, and use one grain of the volume $x\,\kT/K$ for each digit. A block can fail only if more than $t$ of its grains are found reversed, and the probability of this is a sum of binomial terms. For the film of Sec.~\ref{sec:filmone} choose $m=16$, $t=116$ and $x=47.32$. Then a grain is found reversed with the probability $8.9\times10^{-4}$, a block of $63\,679$ records on $65\,535$ grains fails with a probability of at most $7.4\times10^{-12}$, and one of the $7.8\times10^8$ blocks of the film fails with a probability of at most $0.6\,\%$. The film holds $4.96\times10^{13}$ records, at $48.7\,\kT/K$ for each. By \eqref{eq:many} it can hold no more than $5.14\times10^{13}$, and with one grain for each record it holds $3.2\times10^{13}$. Figure~\ref{fig:film} and Table~\ref{tab:finite} show the comparison at the same criterion (R1) and the same $\eta=1\,\%$ for other numbers of records.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.86\textwidth]{film.pdf}
+\caption{Volume for each record, for ten years, an attempt time of a nanosecond and $\eta=1\,\%$. Solid line: the larger of the bounds \eqref{eq:film} and \eqref{eq:many}. Circles: the best of the codes described in the text. Dashed: one grain for each record. Dotted: the limit $c^*$ for many records.}\label{fig:film}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Volume for each record in units of $\kT/K$, for $\eta=1\,\%$. Left: ten years and $\tau_0=10^{-9}$\,s, with the number $t$ of corrected errors and the length $n$ of a block. Right: $N=3\times10^{13}$ and other times. The bounds are proved. The other values are numerical.}\label{tab:finite}
+\begin{tabular}[t]{@{}rrrrr@{}}
+\toprule $N$ & one grain & code & $(t,n)$ & bound\\\midrule
+$1$ & 44.9 & -- & & 44.3\\
+$10$ & 47.2 & -- & & 44.9\\
+$10^2$ & 49.5 & 50.2 & $(1,107)$ & 45.8\\
+$10^3$ & 51.8 & 49.0 & $(3,1033)$ & 46.6\\
+$10^4$ & 54.1 & 48.4 & $(19,10\,266)$ & 46.8\\
+$10^6$ & 58.7 & 48.3 & $(98,64\,068)$ & 46.9\\
+$3\times10^{13}$ & 75.9 & 48.7 & $(115,65\,535)$ & 46.9\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}rrrrrrr@{}}
+\toprule $\tau$ (yr) & $\tau_0$ (s) & $\ell$ & one grain & code & $c^*$ & bound\\\midrule
+1 & $10^{-9}$ & 38.7 & 73.6 & 46.3 & 45.1 & 44.6\\
+10 & $10^{-9}$ & 41.0 & 75.9 & 48.7 & 47.5 & 46.9\\
+100 & $10^{-9}$ & 43.3 & 78.2 & 51.0 & 49.8 & 49.2\\
+10 & $10^{-11}$ & 45.6 & 80.5 & 53.4 & 52.2 & 51.5\\
+10 & $10^{-13}$ & 50.2 & 85.1 & 58.1 & 56.9 & 56.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Histories of the film}\label{sec:filmhist}
+
+\emph{The system without disturbances.} Return to one grain for each record. Let all grains initially be magnetized downward, which is agreed to be the blank direction, and let the following operations be available: to move the film by one position along a closed track, to read a grain without an applied field, and to apply to one grain an upward field that is strong enough to reverse it. From here on a record is a grain that is magnetized upward. The conditions are the position of the film and the directions of the grains. This is a finite deterministic system. An upward field does not turn a grain that is magnetized upward, and the other operations turn none, so that (K1) holds. A motion permutes finitely many positions, and an upward field either makes a record or changes nothing. By Proposition~\ref{prop:merge}(a) this gives (K2). Theorems~\ref{S5}--\ref{S7} therefore hold for this system exactly. At most $C/\e$ steps of any history cannot be undone, with the cost $\e=76\,\kT/K$ of this design.
+
+\emph{The film.} In the film grains also reverse by themselves. Its run follows the system without disturbances as long as none does.
+
+\begin{proposition}[histories with disturbances]\label{prop:hist}
+Let Assumptions~\ref{A1S} and~\ref{MDS} and \emph{(K1)} hold for the available operations. Let a run start in $x_0$ and follow the available operations as long as no disturbance occurs. If no disturbance occurs during the run with a probability of at least $1-\eta$, then with at least this probability no record is lost during the run, at most $\lfloor(C-J(\rec(x_0)))/\e\rfloor$ of its steps make a record, and none of these can be undone by the available operations. If the disturbances are independent and have the probabilities $\delta_i$, none occurs with a probability of at least $1-\sum_i\delta_i$.
+\end{proposition}
+\begin{proof}
+If no disturbance occurs, the run is a history, and Theorems~\ref{S5}(a) and~\ref{S7}(a) apply. An event that follows from another is at least as probable. The last statement is the inequality $\prod_i(1-\delta_i)\ge1-\sum_i\delta_i$, by induction on the number of factors.
+\end{proof}
+\formal{\lean{as\_long\_as\_nothing\_disturbs}, \lean{none\_occurs} (D)}
+
+For the film of Sec.~\ref{sec:filmone} no grain reverses by itself during the time $\tau$ with a probability of at least $1-\eta$. This is (R2). The proposition makes no statement for much longer times.
+
+\emph{What ``can be undone'' means.} Three statements have to be distinguished. (i) A sequence of available operations leads back. This is the meaning in Sec.~\ref{sec:undoneS}, and it refers to the system without disturbances. (ii) The sequence can be carried out in the time that remains. A motion by one position on a track with $n$ positions is undone by $n-1$ further motions, and this requires the time for them. (iii) The sequence succeeds when it is carried out. If it ends before the time $\tau$ is over, it does so with a probability of at least $1-\eta$, since the event (R2) covers the whole time. If a record has been made, (i) is false. The grain can still return by itself, and the probability that any grain does so during the time $\tau$ is at most $\eta$.
+
+\emph{Disturbances as operations.} If the thermal reversals are counted among the operations, every direction of every grain can be reached from every other, (K1) fails, and Theorem~\ref{S5} yields no order, however rare the reversals are (\lean{disturbances\_lead\_back} (D)). A long lifetime and the absence of a way back are different properties. For networks of chemical reactions Peng and coworkers have studied how long a state survives if a slow reverse is added to every irreversible reaction \cite{Peng}. In a film that is encoded as in Sec.~\ref{sec:close} many grains reverse during the time $\tau$. There (R1) is secured and (R2) is not, and we claim no order of events for the grains.
+
+If a downward field is available as well, (K1) fails too. Every change can then be undone. Theorem~\ref{S7}(c) still applies: the number of grains turned upward exceeds the number turned downward by at most $C/\e$. The film is the same. Whether its changes are irreversible is decided by the operations that are available.
+
+\subsection{Dependence on the times and on the film}\label{sec:which}
+
+\emph{Dependence on the times.} The times enter through $\ell=\ln(2\tau/\tau_0)$ only. A factor of ten in the holding time or in the attempt time changes $\ell$ and with it the factors in the bounds by $\ln10=2.30$. The limit $c^*$ and the cost of the designs change by about $2.4$ (Table~\ref{tab:finite}). A nanosecond is a cautious choice. Vogler and coworkers calculated attempt frequencies between $3\times10^{11}$ and $9\times10^{12}$\,Hz for three simulated grains, and state that their absolute rates are only qualitatively correct \cite{Vogler}. A shorter attempt time makes the bounds stronger.
+
+\emph{Grains that are not alike.} The bounds hold for every distribution of barriers and of attempt times. Designs lose by it. If the volumes scatter normally about their mean with a relative width of $5\,\%$ or $10\,\%$, numerical minimization gives $49.7$ or $54.2$ in place of $47.5$ for many records, if the reader knows the barrier of each grain, and $50.3$ or $57.2$ if not. To multiply the attempt time of a grain by a factor $f$ has the same effect as to increase its barrier by $\kT\ln f$.
+
+\emph{Which films are covered.} A constant field along the axis of a grain, for instance that of a magnetized layer beneath, makes one direction last longer and the other shorter. Proposition~\ref{prop:film} holds for such grains as well. In \eqref{eq:reader} $q_i$ is then $2$ less the two probabilities of being reversed, and a field does not make the sum of the two rates smaller (\lean{a\_field\_does\_not\_help} (F), \lean{a\_grain\_in\_a\_field} (V)). Proposition~\ref{prop:many} is proved without a field. Grains that are coupled so strongly that they reverse together count as one grain. Not covered are grains that influence one another and nevertheless reverse separately, and grains with more than two stable directions, such as those with two coupled layers in which intermediate states occur \cite{Almudallal}.
+
+\emph{Comparison with real films.} In units of $\kT/K$ the bounds depend on the material only through $\tau_0$. Albrecht and coworkers made films in which each of many separate islands holds one bit \cite{Albrecht}. For a film with $1.6\times10^{12}$ islands per square inch they report $KV/\kT=106$, obtained from the dependence of the coercive field on the rate at which the field is changed. For storage over ten years with a code that tolerates one wrong bit in a hundred they require $KV>52\,\kT$ for each island. By our calculation this corresponds to an attempt time near $10^{-12}$\,s, which is not stated there. Then $c^*=54.5$. A code that has to work with one wrong bit in a hundred, at random, has a rate of at most $0.919$ for long blocks. At their threshold the requirement is therefore at least $52/0.919=56.6\,\kT/K$ for each record. For larger islands, which are wrong less often, a code with a higher rate can need less, but not less than $c^*$. Both values lie above the bounds. This is a check of consistency. It does not confirm the premises, and it does not test how sharp the bounds are.
+
+A film that kept its records for ten years at room temperature with less than $44\,\kT/K$ for each would show that one of the premises is wrong. These are the law of reversal with an attempt time of at most a nanosecond, $E_i\le KV_i$, independent grains with two stable directions, a way that is fixed in advance, no intervention during the time, and no information from elsewhere. Whether a given film satisfies them can be examined without waiting for ten years: by the rate of reversal of single islands at several higher temperatures, which gives $E$ and $\tau_0$, by the distribution of the waiting times, which is exponential for two states, and by the correlation of the reversals of neighbors, which has to vanish. The bounds concern the holding of records only. A limit for the density of a recording device also has to include the field that is available for writing and the thermal errors made in writing, which are more restrictive \cite{Evans,Richter}.
+
+\emph{What is standard, and what is particular.} For a channel with noise, the bound of the probability of correct decoding by a moment is due to Arimoto \cite{Arimoto,PV}, and \eqref{eq:reader} is its limit $a\to\infty$. Bounds for codes of finite length have been studied in detail \cite{PPV}. For a given length and equal grains they are more precise than \eqref{eq:roots} in the term of order $\sqrt N$. Particular to the present question is that the resource is a volume and not a number of symbols. The designer may choose how many grains to use and how large each is to be, so that a grain has to be judged by what it carries for its barrier. The bounds hold for grains that are not alike, for every $N$, and with explicit constants. The coding of granular media has also been studied for errors that arise in writing, where a grain takes the value of its neighbor \cite{Mazumdar}. The rates found there refer to another channel and are counted for each cell, and they cannot be compared with \eqref{eq:many}.
+
+\subsection{Memories that are repaired or refreshed}\label{sec:refresh}
+
+If noise is not suppressed by an energy barrier, a memory has to be repaired continually, and the cost of holding is a rate of dissipation. In a recent preprint Tanabe considers $M$ bits, each of which is inverted by noise at the rate $\gamma$ and repaired at a rate of at most $r$ \cite{Tanabe}. Only the maintenance is counted, and not the writing, encoding and reading. In the limit of large $M$, and with the best encoding, the least rate of entropy production at which $RM$ bits of information are retained is found to be $\gamma M\Psi(R)$ in units of $k_B$, with a convex function $\Psi$ that satisfies $\Psi(0)=0$ and $\Psi(R)/R\to4(1+\gamma/r)\ln2$ for $R\to0$. Since $\Psi$ is convex, every additional bit increases this rate by at least $4\gamma(1+\gamma/r)\ln2$. In this setting a least cost is thus obtained from the dynamics in the limit considered. The unit is a bit of retained information and not a physical place.
+
+A least cost is not guaranteed in general. Chiuchi\`u and coworkers found that the energy required to preserve one bit for a given time with a given probability of error can in principle be made arbitrarily small if the bit is refreshed often enough \cite{Chiuchiu}. If this energy alone is counted as the cost, Assumption~\ref{MDS} fails, as in Example~\ref{ex:zeno}, and a finite budget of energy does not limit the number of records by the theorems above. Requirement (iv) of Definition~\ref{def:recordS} asks for more. The device that measures and restores the bit serves to maintain the record, and its cost is to be included. Whether the complete cost has a positive lower bound is not decided by that result. 
+
+Read as a statement about nature, Assumption~\ref{MDS} says that the complete cost of a further record always has a positive lower bound. This has not been proved, and refreshed memories are a place to look for a counterexample. A measured barrier, or the energy spent on refreshing one cell, is the cost of one design. In an application it has to be stated what is counted as the cost and which ways are allowed, and a lower bound has to be shown for all of them, as in Propositions~\ref{prop:film} and~\ref{prop:many}.
+
+\section{Reversal and correction}\label{sec:reverseS}
+
+\subsection{Reversal is local}\label{sec:localS}
+
+Let the whole have parts $v\in V$ with conditions in $X_v$. For $s\subseteq V$, two conditions of the whole \emph{agree on $s$} if they agree at every part in $s$. A map $f$ of $\prod_vX_v$ to itself is \emph{confined to $s$} if
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $f(x)_v=x_v$ for all $v\notin s$, and
+\item if $x$ and $y$ agree on $s$, so do $f(x)$ and $f(y)$.
+\end{enumerate}
+If $f$ is confined to $s$ and $g$ to $t$, then $g\circ f$ is confined to $s\cup t$.
+
+
+\begin{theorem}[reversal is local]\label{S8}
+Let $f$ and $g$ be confined to $s$, with $g(f(x))=x$ and $f(g(x))=x$ for all $x$, and let $p$ be any map, the disturbance. For every $x$, the conditions $g(p(f(x)))$ and $x$ agree on $s$ if and only if $p(f(x))$ and $f(x)$ agree on $s$. Outside $s$, $g(p(f(x)))$ agrees with $p(f(x))$. If $s=V$, then $g(p(f(x)))=x$ if and only if $p(f(x))=f(x)$.
+\end{theorem}
+\begin{proof}
+Put $z=p(f(x))$. If $z$ and $f(x)$ agree on $s$, so do $g(z)$ and $g(f(x))=x$ by (ii) for $g$. If $g(z)$ and $x$ agree on $s$, so do $f(g(z))=z$ and $f(x)$ by (ii) for $f$. The second statement is (i) for $g$, and the third is the case $s=V$ of the first.
+\end{proof}
+\formal{\lean{HeldTo.both}, \lean{time\_reversal\_is\_local}, \lean{the\_rest\_is\_left}, \lean{at\_scale} (T)}
+
+The theorem concerns the region $s$ as a whole at the moment at which the reversal begins. A disturbance that is itself undone before this moment has no effect, and a single part of $s$ may be restored although another was disturbed.
+\begin{example}[three bits]\label{ex:three}
+Let $f(a,b,c)=(a,a+b,c)$ modulo $2$. It is its own inverse and is confined to the first two bits. From $(1,0,0)$ it leads to $(1,1,0)$. If then $c$ is changed, the reversal leads to $(1,0,1)$, and the first two bits are restored. If instead $a$ is changed, the reversal leads from $(0,1,0)$ to $(0,1,0)$, and neither is restored. If instead $b$ is changed, it leads from $(1,0,0)$ to $(1,1,0)$. The first bit is restored and the second is not.
+\end{example}
+
+How far the region extends depends on the length of the run.
+\begin{theorem}[range of a run]\label{S9}
+Let all parts have the same set of conditions, and let each part $v$ have a set $\mathcal N(v)$ of neighbors. Let $B_0(v)=\{v\}$ and $B_{n+1}(v)=\bigcup_{w\in\mathcal N(v)}B_n(w)$. Let $f$ be a map and $g$ an inverse of it, $g(f(x))=x$ for all $x$, such that $g(x)_v$ depends only on the $x_w$ with $w\in\mathcal N(v)$. If $p(f^n(x))$ agrees with $f^n(x)$ on $B_n(v)$, then $g^n(p(f^n(x)))_v=x_v$.
+\end{theorem}
+\begin{proof}
+By induction, $g^n(z)_v$ depends only on the $z_w$ with $w\in B_n(v)$. Hence $g^n(p(f^n(x)))_v=g^n(f^n(x))_v=x_v$.
+\end{proof}
+\formal{\lean{after\_rounds}, \lean{brought\_back\_after\_rounds} (T)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\textwidth]{reversal.pdf}
+\caption{Theorem~\ref{S9}. A run of $n$ rounds is reversed after a disturbance at the dashed line. The set $B_n(v)$ consists of the parts at a distance of at most $n$ steps from $v$. If nothing in it has been changed at this time, the part $v$ is restored. The theorem gives a region that is sufficient. It does not state that every part of it has an effect.}\label{fig:diamondS}
+\end{figure}
+
+If each part is counted among its own neighbors, $B_n(v)$ consists of the parts at a distance of at most $n$ steps from $v$ (Fig.~\ref{fig:diamondS}). The condition is sufficient and not necessary, and the region on which the result does depend can be smaller than $B_n(v)$. Only the neighbors that $g$ uses enter. Those that $f$ uses may be fewer, since the inverse of a local round can have a larger range \cite{Toffoli,Kari}, and if the parts have infinitely many conditions it need not be local at all \cite{Yang}. That a local inverse exists is a hypothesis of the theorem. It can itself be a theorem, as for the causal graph dynamics of Arrighi, Martiel and Perdrix \cite{AMP}. The theorem does not say how large the effect of a disturbance in $B_n(v)$ is. How damage spreads in reversible automata has been studied numerically by Vlasov \cite{Vlasov}. In physics a limited range of influence in a given time is familiar from the bounds of Lieb and Robinson \cite{LR}.
+
+
+An experimental counterpart is the spin echo. Hahn applied a second pulse to nuclear spins that had lost their common phase, and observed a signal when they partly regained it \cite{Hahn}. Peres considered the overlap of two quantum evolutions of which one is slightly perturbed \cite{Peres}, and the decrease of echoes under an imperfect reversal has been studied extensively \cite{Loschmidt}. The theorems above concern deterministic maps and contain neither amplitudes nor a rate of decrease.
+
+\subsection{Correction of disturbances}
+
+A disturbance can be detected and corrected. We ask what this requires if the correction is itself reversible. Ashby's law of requisite variety states that a regulator can reduce the variety of the outcomes only by means of its own variety \cite{Ashby}. Touchette and Lloyd showed that each bit of information that a controller gathers reduces the entropy of the controlled system by at most one bit more than control without this information \cite{TL}, and Sagawa and Ueda extended the second law to feedback control \cite{SU}. The theorems below belong to this group. They concern the exact correction of every history of disturbances by one reversible operation, and they involve no probabilities.
+
+\begin{theorem}[correction requires a memory]\label{S10}
+Let $S$ be the set of conditions of a system and $E$ that of a memory. Let $d_p:S\to S$, $p\in P$, be disturbances, and let $H$ be a one-to-one map of $S\times E$ to itself. Let $z\in S$ and $e\in E$ be such that for every $p$ the first member of $H(d_p(z),e)$ is $z$. If $d_p(z)\ne d_q(z)$, the second members of $H(d_p(z),e)$ and $H(d_q(z),e)$ differ. Without a memory, a one-to-one map $h$ of $S$ with $h(d_p(z))=z$ for all $p$ exists only if all $d_p(z)$ are equal.
+\end{theorem}
+\begin{proof}
+If the second members were equal, $H$ would have equal values on the different pairs $(d_p(z),e)$ and $(d_q(z),e)$.
+\end{proof}
+\formal{\lean{to\_put\_right\_takes\_a\_record}, \lean{not\_without\_a\_record} (T)}
+
+For the next theorem let $d$ be one disturbance with $d(z)\ne z$. A \emph{history} is a finite list of entries yes or no, which states for each occasion whether the system was disturbed. The memory is initially in the condition $e$. After each entry the same map $H$ is applied to the system, which is at $d(z)$ or at $z$, and to the memory as it is at this time. Nothing else retains information, so that $E$ comprises everything, auxiliary systems included, whose condition depends on the history. We say that $H$ \emph{corrects $N$ times} if the system is at $z$ after every entry of every history of at most $N$ entries.
+
+\begin{theorem}[number of corrections]\label{S11}
+Let $H$ be one-to-one and correct $N$ times.
+\begin{enumerate}[label=(\alph*)]
+\item Two different histories with the same number of entries, at most $N$, leave the memory in different conditions. The memory therefore has at least $2^N$ conditions.
+\item If the memory consists of $n$ cells with two values each, and of nothing else, then $N\le n$.
+\item If these cells are $n$ records that are held at the same time, and Assumptions~\ref{A1S} and~\ref{MDS} hold, or \eqref{eq:whole} in place of the second, then $n\e\le C$ by Theorem~\ref{S1}, and $N\le C/\e$.
+\item The bound in (b) is attained. For every $n\ge1$ there is a one-to-one $H$, with a memory of $n$ cells that are initially zero, that corrects $n$ times a bit that is inverted or not. After any history of at most $n$ entries, cell $j$ holds the entry made $j-1$ occasions before the last one, or zero if there is none.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By induction on the number of entries. Let two histories of $k+1$ entries leave the memory in the same condition. The system is at $z$ after both, so that $H$ gave the same result in both cases. Since $H$ is one-to-one, it was applied to the same pair. Because $d(z)\ne z$, the system was disturbed on the last occasion in both histories or in neither, and the memory was in the same condition before. By the induction hypothesis the first $k$ entries agree as well. (b) There are $2^N$ histories with $N$ entries and $2^n$ conditions of the memory. (c) follows from (b). (d) Let the memory hold $k_1,\dots,k_n$, initially all $0$, and let
+\begin{equation}\label{eq:shift}
+H\bigl(a;\,k_1,\dots,k_n\bigr)=\bigl(k_n;\,a,k_1,\dots,k_{n-1}\bigr).
+\end{equation}
+This map is one-to-one. As long as it has been applied fewer than $n$ times before, $k_n=0$, and the bit $a$ of the system is set to $0$. The last statement follows by induction, since each application moves every entry by one cell.
+\end{proof}
+\formal{\lean{the\_keeper\_holds\_the\_story}, \lean{a\_finite\_budget\_puts\_right\_only\_so\_many}, \lean{and\_that\_many\_it\_does}, \lean{the\_story\_can\_be\_read} (T)}
+
+Parts (a), (b) and (d) concern the capacity of a memory. Whether its cells are records in the sense of Definition~\ref{def:recordS} depends on what they have to withstand. In (d) they are records relative to the following class. The disturbance is the inversion of the bit of the system, the only operation is $H$, applied at most $n$ times in all, and the test reads all cells. Each entry can then be read at every later time, at a place that moves by one cell on each occasion. A disturbance of the memory itself is not in this class, and neither is an application $n+1$, which returns the oldest entry to the system. What protects the cells from other disturbances has to be supplied, and its cost belongs to $\e$, as in Sec.~\ref{sec:physS}. A memory that is already held can be filled without a change of the price, and the theorem does not state that every correction requires a new payment.
+
+That $H$ is one-to-one cannot be omitted. The map that sets the bit to $0$ and leaves the memory as it is corrects any number of disturbances. It takes $(0,e)$ and $(1,e)$ to the same pair, and thereby erases a bit. The erasure of an unknown bit at a given temperature generates heat by Landauer's principle \cite{Landauer,Bennett82}.
+
+\begin{example}[a feedback loop that loses its reversibility]\label{ex:latch}
+Each of two bits $m_1,m_2$ is set to the opposite of the other. If both are updated at the same time, $(m_1,m_2)\mapsto(1-m_2,1-m_1)$. This map is its own inverse. It exchanges $(0,0)$ and $(1,1)$, and it leaves $(1,0)$ and $(0,1)$ as they are. If the first bit alone is updated, $(m_1,m_2)\mapsto(1-m_2,m_2)$, every condition is taken to $(1,0)$ or $(0,1)$. The update of $m_1$ takes $(0,0)$ to $(1,0)$, and that of $m_2$ takes it to $(0,1)$. Since $(0,0)$ and $(1,0)$ are both taken to $(1,0)$, the update of one bit has no inverse. The conditions $(1,0)$ and $(0,1)$ are left as they are by all three maps (Fig.~\ref{fig:latchS}). A departure from simultaneity thus changes a reversible cycle into a memory. The example compares orders of updating and contains no model of the dynamics in time.
+\end{example}
+\formal{\lean{in\_step\_it\_goes\_back\_and\_out\_of\_step\_it\_does\_not} (T)}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.62\textwidth]{two_bits.pdf}
+\caption{Example~\ref{ex:latch}. Double circles are conditions that do not change. (a) If both bits are updated at the same time, $(0,0)$ and $(1,1)$ alternate, and every step has an inverse. (b) If $m_1$ (solid) or $m_2$ (dashed) is updated alone, a permanent condition is reached, and there is no inverse.}\label{fig:latchS}
+\end{figure}
+
+\subsection{Operations on one part}
+
+\begin{theorem}[access to one part]\label{S12}
+\begin{enumerate}[label=(\alph*)]
+\item Let a whole have parts, and let the available operations change only part $i$. If $g$ has changed the condition of a part $j\ne i$, so that $g(x)_j\ne x_j$, then $x$ is not reached from $g(x)$.
+\item Let $T$ be the available tests and $F$ the available operations, and let $t\circ f\in T$ for all $t\in T$ and $f\in F$. If $x$ and $y$ are distinguished by $T$ and $g(x)$ and $g(y)$ are not, there is no single $f\in F$ such that $f(g(x))$ is not distinguished from $x$ and $f(g(y))$ is not distinguished from $y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The condition of part $j$ remains $g(x)_j$ along any run. (b) If there were such an $f$, some $t\in T$ would satisfy $t(x)\ne t(y)$, hence $t(f(g(x)))\ne t(f(g(y)))$, and $t\circ f\in T$ would distinguish $g(x)$ from $g(y)$.
+\end{proof}
+\formal{\lean{not\_from\_here}, \lean{not\_told\_apart\_not\_brought\_back} (W)}
+
+A stronger statement would be that a correlation between two systems cannot be undone by operations on one of them. It is false.
+\begin{example}[a correlation undone from one side]\label{ex:copy}
+Let $S$ and $E$ be bits. (i) Let $E$ be $0$ and $S$ have either value, and let the value of $S$ be copied into $E$. Afterwards the two agree in every case, and $S$ has not changed, so that nothing has to be restored at $S$. (ii) Let $S$ be $0$ and $E$ have either value, and let the value of $E$ be copied into $S$. Afterwards the two agree in every case. If $S$ is set to $0$, the pair is restored, whichever it was. (iii) In case (i) with $S=1$, no operation on $S$ alone restores the pair, because $E$ has changed. If the value of $S$ is added to $E$ modulo $2$ once more, the pair is restored.
+\end{example}
+What cannot be undone from one part is a change at another part, or the loss of a distinction at this one.
+
+\section{Answers from one shared record}\label{sec:sharedS}
+
+Let two parties be asked questions $x\in X$ and $y\in Y$ and give answers $a\in\mathcal A$ and $b\in\mathcal B$, where all four sets are finite and not empty. A \emph{table} is a function $p(a,b|x,y)\ge0$ with $\sum_{a,b}p(a,b|x,y)=1$ for all $x,y$.
+
+\begin{definition}[shared record]\label{def:sharedS}
+A table \emph{comes from one shared record} if there are a finite set $R$, frequencies $w_r\ge0$ with $\sum_rw_r=1$, and functions $f_r:X\to\mathcal A$ and $g_r:Y\to\mathcal B$ such that $p(a,b|x,y)$ is the sum of the $w_r$ with $f_r(x)=a$ and $g_r(y)=b$.
+\end{definition}
+
+The word \emph{record} has a wider meaning here than in Definition~\ref{def:recordS}. It denotes a variable $r$ on which both answers may depend, in Bell's theorem a hidden variable. This variable need not be held by any device, it has no price, and nothing below assumes that it satisfies Definition~\ref{def:recordS}.
+
+The frequencies $w_r$ do not depend on $x$ and $y$: the record is made without regard to the questions that will be asked. That $R$ is finite is no restriction, since a record matters only through the answers that it determines, and there are finitely many ways to determine them.
+
+Now let $X=Y=\{0,1\}$ and $\mathcal A=\mathcal B=\{1,-1\}$. Put $E_{xy}=\sum_{a,b}ab\,p(a,b|x,y)$ and $S=E_{00}+E_{01}+E_{10}-E_{11}$.
+
+\begin{theorem}[Bell; Clauser, Horne, Shimony and Holt; Fine]\label{S13}
+\begin{enumerate}[label=(\alph*)]
+\item If a table comes from one shared record, then $|S|\le2$.
+\item If a table comes from one shared record, then $\sum_bp(a,b|x,y)$ does not depend on $y$, and $\sum_ap(a,b|x,y)$ does not depend on $x$.
+\item Conversely, let $\sum_bp(a,b|x,y)$ not depend on $y$ and $\sum_ap(a,b|x,y)$ not depend on $x$. If $|S|\le2$ holds for $S$ and for the three expressions in which another of the four terms has the minus sign, the table comes from one shared record.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) For each record, $f_r(0)\bigl(g_r(0)+g_r(1)\bigr)+f_r(1)\bigl(g_r(0)-g_r(1)\bigr)=\pm2$, since one bracket is $0$ and the other $\pm2$, and $S$ is the mean of these numbers with the weights $w_r$ \cite{Bell,CHSH}. (b) The first sum is that of the $w_r$ with $f_r(x)=a$, and correspondingly for the second. (c) This is Fine's theorem \cite{Fine}.
+\end{proof}
+\formal{\lean{on\_one\_record}, \lean{from\_one\_record\_at\_most\_two}, \lean{from\_one\_record\_no\_signal} (O). Part (c) is cited}
+
+Quantum mechanics allows values of $|S|$ up to $2\sqrt2$ \cite{Tsirelson}. Experiments that close the principal loopholes have rejected the hypothesis of a shared record statistically, under the assumption that the choice of the questions is independent of the record \cite{Hensen,Giustina,Shalm}. That such correlations occur in nature is an experimental finding. It does not follow from the assumptions of this paper, and it is not evidence for or against a finite budget or a least cost.
+
+\begin{proposition}[communication]\label{prop:note}
+Let $\sum_bp(a,b|x,y)$ not depend on $y$. Then there are frequencies $q(a|x)$ for the first party and $s(b|a,x,y)$ for the second, each summing to $1$, with $p(a,b|x,y)=q(a|x)\,s(b|a,x,y)$ for all questions and answers.
+\end{proposition}
+\begin{proof}
+Let $q(a|x)=\sum_bp(a,b|x,y)$. Where it is not $0$, let $s=p/q$. Where it is $0$, all $p(a,b|x,y)$ with these $a$ and $x$ are $0$, and any frequencies can be taken for $s$.
+\end{proof}
+\formal{\lean{with\_a\_note} (O)}
+
+If the second party is told which question the first was asked and what the answer was, every such table can therefore be produced, those of quantum mechanics among them. For local projective measurements on two spins in the singlet state, one communicated bit is sufficient in addition to shared random data \cite{Toner}. Theorem~\ref{S13} is a statement about records that are made in advance, and not about machines in general.
+
+Two further points should not be confused with a violation of the inequality. The first is a dependence on order.
+\begin{example}[order]\label{ex:order}
+Let one operation set a bit to $0$ and another set it to $1$. The result depends on the order of the two, and one bit describes everything.
+\end{example}
+The second is a price above the sum. No price enters into Definition~\ref{def:sharedS}. Whether a table comes from one shared record is a property of the table, and not of the state of the systems from which it was obtained. There are entangled states all of whose tables, for certain classes of measurements, come from one shared record \cite{Augusiak}.
+\begin{example}[a price above the sum]\label{ex:premium}
+Let two records $A$ and $B$ cost one unit each and three units together, with $C=3$ and $\e=1$. Assumption~\ref{MDS} is satisfied, and $\Delta=1$ in \eqref{eq:delta}. Let both parties answer every question with the same random bit, which is held in both records. The price of the pair exceeds the sum of the prices, and the table comes from one shared record.
+\end{example}
+
+\section{A model of the assumptions}\label{sec:modelS}
+
+To show that the assumptions and conditions are consistent, we give a finite system that satisfies them. It is that of Paper~50 \cite{P50}, and we recall what is needed. Its rules prescribe the cost of a record and protect it. The model therefore shows that the assumptions are consistent and that the bound on irreversible steps is attained. It is no evidence that a physical system satisfies them. For this see Sec.~\ref{sec:physS}.
+
+The \emph{step} of a pair of bits is $t(p,q)=(1-q,p)$. It has the one cycle $(0,0)\to(1,0)\to(1,1)\to(0,1)\to(0,0)$. A \emph{system of $n$ strips} consists of $n+1$ pairs $x_0,x_1,\dots,x_n$ and a set $R\subseteq\{1,\dots,n\}\times\{p,q\}$ of records. The pair $x_0$ is the \emph{reference}. If $x_0=t^k(0,0)$, the state of strip $a$ relative to the reference is $y_a=t^{-k}(x_a)$.
+\begin{enumerate}[label=(R\arabic*),leftmargin=3em,itemsep=1pt]
+\item A \emph{query} addresses one bit of one $y_a$. If the bit is $1$, it is added to $R$. If it is $0$, nothing happens.
+\item A \emph{step} applies $t$ to one of the $n+1$ pairs, and an \emph{exchange} permutes them by one of a given set of permutations. An exchange that would move a strip with a recorded bit has no effect, and neither has a step or an exchange that would move the reference if $R$ is not empty. If one bit of $y_a$ is recorded, a step of strip $a$ inverts the other bit of $y_a$, and if both are recorded, it has no effect.
+\item Each member of $R$ costs $\e$. Nothing else has a cost.
+\end{enumerate}
+
+\begin{theorem}[the model]\label{S14}
+Let $J(A)=\e|A|$ for $A\subseteq\{1,\dots,n\}\times\{p,q\}$.
+\begin{enumerate}[label=(\alph*)]
+\item $J(\varnothing)=0$, Assumption~\ref{A1S} is satisfied with $C=2n\e$, and Assumption~\ref{MDS} with the given $\e$.
+\item With $\rec=R$, \emph{(K1)} and \emph{(K2)} hold. Theorems~\ref{S5}--\ref{S7} therefore hold in the model, and in every infinite history at most $2n$ steps cannot be undone.
+\item Let the condition of strip $a$ be $y_a$ together with the set of its recorded bits, and let it be allowed if every recorded bit is $1$. Relative to the reference, the configurations in which every recorded bit is $1$ are mapped onto all combinations of allowed conditions of the strips.
+The value of a bit of strip $a$, at once or after any number of steps of strip $a$, depends on the condition of strip $a$ alone, and $J(R)$ is the sum over the strips of $\e$ times the number of their recorded bits. In this description \emph{(L1)}--\emph{(L3)} hold for the tests that read one bit of a strip after any number of steps of the same strip, with $2\e$ as the largest cost of a strip.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) $|A\cup\{r\}|=|A|+1$ if $r\notin A$, and there are $2n$ bits. (b) No operation removes a record, which is (K1). For (K2), a query that adds nothing to $R$ has no effect at all. A step or an exchange leaves $R$ as it is. For given $R$ it acts on the finite set of configurations as a permutation, because each of its forms in (R2) has an inverse: $t$ has one, the inversion of a bit is its own inverse, a permutation has one, and the operation without effect is its own inverse. Which form applies depends on $R$ alone. Some positive power of a permutation of a finite set is its inverse, so that repetition of the operation leads back. The other statements are Theorems~\ref{S5}--\ref{S7} with $C/\e=2n$. (c) Every recorded bit of the system is $1$ if and only if this holds at each strip. Given an allowed condition for each strip, take $x_0=(0,0)$ and $x_a=y_a$. By (R2) a step of strip $a$ changes $y_a$ in a way that is determined by $y_a$ and the recorded bits of strip $a$, and it makes no record. The other statements follow from (R1) and (R3).
+\end{proof}
+\formal{\lean{the\_floor}, \lean{the\_budget}, \lean{runs\_reach}, \lean{kept\_and\_reversible}, \lean{what\_cannot\_be\_undone\_here}, \lean{the\_strips\_are\_parts} (M); \lean{a\_test\_of\_one\_strip} (K)}
+
+The four configurations that differ by a common step of all $n+1$ pairs have the same description in (c). Condition (L1) does not extend to tests that consist of arbitrary operations followed by a query, since a record at one strip can prevent a step of the reference, and this can be noticed at another strip.
+
+We now compare the records of the model with Definition~\ref{def:recordS}. A query that is made at once does not show whether a bit is recorded. It gives the value of the bit, and a bit with the value $1$ has this value whether or not it is in $R$. What distinguishes a recorded bit is that it keeps its value.
+
+\begin{proposition}[records of the model]\label{prop:mark}
+Consider a configuration in which every recorded bit is $1$.
+\begin{enumerate}[label=(\alph*)]
+\item A bit of strip $a$ is recorded if and only if it has the value $1$ at once, after one step and after two steps of strip $a$. These steps make no record.
+\item A bit is recorded if and only if it has the value $1$ after every finite sequence of queries, steps and exchanges.
+\item A strip has nine allowed conditions, and they are distinguished by the values of its two bits after $0$, $1$, $2$ and $3$ steps of the strip.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) A recorded bit is not changed by a step of its strip. Let the bit not be recorded. If the other bit is recorded, one step inverts the bit, and if neither is, two steps do. In both cases it has the value $0$ at once, after one step or after two. (b) By (R2) no operation changes the value of a recorded bit, and the converse follows from (a). (c) There are four conditions without a record, two with $p$ recorded, two with $q$ recorded and one with both. The values are found by enumeration.
+\end{proof}
+\formal{\lean{not\_at\_once}, \lean{a\_record\_can\_be\_read}, \lean{a\_record\_is\_what\_lasts}, \lean{all\_conditions\_of\_a\_strip} (K)}
+
+A record of the model thus satisfies the four requirements of Definition~\ref{def:recordS} in the following sense. The distinction that is maintained is whether a bit is recorded or not. (i) It is read by the test of (a). (ii), (iii) It can be read again, and it withstands all operations of the model, by (b). These operations are the disturbances considered. (iv) By (R3) its cost is $\e$ and nothing else has a cost. This last point is stipulated, and the model does not justify it.
+
+A record states that a bit is $1$, and a query of a bit with the value $0$ leaves none. It therefore has one possible value and not two, and Theorem~\ref{S1}(c) does not apply to it. Conditions differ in which of the $2n$ possible records they hold.
+
+\begin{proposition}[correction and saturation in the model]\label{prop:corrects}
+\begin{enumerate}[label=(\alph*)]
+\item Let $n\ge1$. Consider a system of $n+1$ strips $1,\dots,n+1$ and the reference $x_0$, without records, in which all pairs are $(0,0)$. The reference is neither stepped nor moved, so that the state of each strip relative to it is the pair itself. Let strip $1$ be the system and the other $n$ strips the memory, and let the exchange that moves each strip to the next place, and the last one to place $1$, be available. On each of at most $n$ occasions let strip $1$ either be stepped twice, which takes it from $(0,0)$ to $(1,1)$, or be left as it is, and then let the exchange be applied. After each occasion strip $1$ is in the state $(0,0)$, and no record is made. A query of the bit $p$ of strip $i+1$ then makes a record if and only if strip $1$ was stepped on the $i$th occasion counted backward from the last.
+\item No choice of steps and exchanges corrects more often. Let a system of $n+1$ strips and the reference be given in any configuration without records, and let $d\in\{1,2,3\}$. On each of $N$ occasions let one given strip be stepped $d$ times or not, and then let a sequence of steps and exchanges be applied that does not depend on what has happened. It may be a different one on each occasion, and it may move the reference. If for every history the state of the given strip relative to the reference is the same after every occasion as at the start, then $N\le n$.
+\item For every $n$ there are a configuration of $n$ strips and a sequence of $2n$ queries each of which makes a new record. The bound of Theorem~\ref{S7} is therefore attained.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By induction, after a history the strips $2,3,\dots$ are in the states $(1,1)$ or $(0,0)$ according to the last entry, the one before, and so on, and those that have not been used are at $(0,0)$. As long as there have been fewer than $n$ entries, strip $n+1$ is at $(0,0)$, and the exchange moves it to place $1$.
+
+(b) A sequence of steps and exchanges carries each pair as a whole to some place and applies to it a power of $t$. Both are settled in advance and do not depend on the state of the pairs. Let $T_i$ be the pair that stands at the place of the given strip after $i$ occasions, and thus on the occasion $i+1$. A step on this occasion changes $T_i$ by $t^d$ and no other pair, and $T_i$ keeps this change wherever it is carried. After $i$ occasions $T_i$ is read against the pair that is then the reference. Suppose that one of these two had stood at the place of the given strip on an earlier occasion. Compare the history in which the strip was stepped on that occasion alone with the history without any step. In one of them just one of the two pairs is changed by $t^d$, which is not the identity, so that the relative state is not the same in both. Hence $T_0,T_1,\dots,T_N$ are different from one another, and the reference after $N$ occasions differs from all of them. These are $N+2$ pairs, and there are $n+2$.
+
+(c) Let all strips be at $(1,1)$ relative to the reference, and query all $2n$ bits.
+\end{proof}
+\formal{\lean{one\_round}, \lean{after\_a\_history}, \lean{the\_model\_corrects}, \lean{queries\_in\_a\_row}, \lean{the\_bound\_is\_reached} (R); \lean{what\_each\_pair\_carries}, \lean{no\_more\_than\_the\_memory}, \lean{it\_is\_the\_model} (N)}
+
+A strip has four states, and a memory of $n$ strips has $4^n$. The count of Theorem~\ref{S11}(a) alone would allow $2n$ corrections. By (b) the operations of the model do not reach this number, and by (a) and (b) together the largest number is $n$. In (a) each strip is only in the states $(0,0)$ and $(1,1)$, and on these states the exchange acts as the map \eqref{eq:shift}. All of this is reversible and leaves the price unchanged. If the history is afterwards read by a query of the bit $p$ of each strip of the memory, the price increases by $\e$ for each disturbance that took place, and from then on the change cannot be undone.
+
+\paragraph{Relation to quantum mechanics.} Paper~50 shows that if every two strips can be exchanged, coherent sums over runs that make no record approximate every state, measurement and transformation of a quantum system with finitely many levels as closely as desired. A closer approximation requires longer runs and not more records. A finite budget and a least cost are therefore compatible with the formalism of finite-dimensional quantum mechanics. The frequencies of outcomes are not a consequence of the model alone. They require a further assumption, which is stated there. None of this is used here.
+
+\section{Discussion}\label{sec:open}
+
+Lamport defined a partial order of the events of a distributed system without the use of clocks \cite{Lamport}, and in the theory of causal sets a locally finite partial order is taken as the fundamental structure of space-time \cite{Causal}. Theorem~\ref{S5} does not derive a structure of this kind. It starts from a given relation, which conditions are reached from which, and shows that the gains of persistent records make a strict order of it. Zhang has proposed that events are records that are redundant and locally irrecoverable, in a model whose global evolution is unitary \cite{Zhang}.
+
+The results separate what follows from a budget from what requires more. From Assumptions~\ref{A1S} and~\ref{MDS} alone one obtains bounds on the number of records (Theorem~\ref{S1}). An order of events requires that records persist, and no price. With both, the number of steps that make a record is bounded, and none of them can be undone. That there are no other irreversible steps, and that cost and irreversibility are equivalent, requires also that whatever makes no record has a way back. Whether a physical system has a least cost has to be shown for every way of holding its records. For independent magnetic grains it can be shown (Proposition~\ref{prop:film}). Locality of reversal and the need for a memory do not depend on a price at all. The price enters only where it limits the size of the memory. The inequality of Sec.~\ref{sec:sharedS} does not involve a price either, and it is violated in nature. What takes the place of a shared record there is not determined by the present assumptions.
+
+The following questions are open.
+\begin{itemize}[itemsep=1pt]
+\item \emph{What determines $\e$?} In a given memory it can be computed, or bounded from below. Whether there is a least cost that does not depend on the setting is not known.
+\item \emph{What takes the place of Theorem~\ref{S4} for correlated systems?}
+\item \emph{Is \emph{(K1)} a property of nature or of the available operations?} If every record can be undone by an observer with sufficiently many operations, the order of Theorem~\ref{S5} is relative to the observer.
+\item \emph{Do the assumptions hold beyond particular memories?} In the film of Sec.~\ref{sec:physS} each premise can be tested by itself. That they hold for a device does not show that they hold in general.
+\end{itemize}
+
+\section*{Verification}
+Every numbered theorem and proposition has a formal counterpart that has been stated and proved in the proof assistant Lean~4 (version 4.33.1) with the library Mathlib, except Theorem~\ref{S13}(c), which is cited. The proofs use no axioms beyond the three that are standard in Lean. There are 134 theorems in nineteen files (Table~\ref{tab:lean}). All of them have been rebuilt, and compared with the statements, in a session of the project other than the one in which they were written. This is not a review by an outside expert. The numerical values in Sec.~\ref{sec:physS}, other than those in Propositions~\ref{prop:film} and~\ref{prop:many}, have no formal counterpart. A formal proof establishes that a conclusion follows from the stated definitions, and not that the definitions are appropriate to their physical interpretation.
+
+\section*{Data availability}
+The Lean source files accompany this version as the archive \lean{Paper\_1\_Lean\_files\_v10.5.zip}, with fixed versions of Lean and Mathlib and instructions for building them. Its SHA-256 checksum is \lean{4c03d0827907e3391775f6c92135e1c0} \lean{3b11401299663837168eb5b5bfd696bf}. The archive is published together with this supplement, \href{https://doi.org/10.5281/zenodo.19714957}{doi:10.5281/zenodo.19714957}. The definition of the model is taken from the published files of Paper~50 \cite{P50}.
+
+\section*{Use of artificial intelligence}
+The conceptual framework, the questions and the interpretations are due to the author, who is responsible for the content. The Lean code, the proofs and the greater part of the text were produced by the language models Claude (Anthropic) and Codex (OpenAI) under the author's direction, in several sessions with separate tasks. The work has not yet been reviewed by an outside expert.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{Szilard} L.~Szilard, \"Uber die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen, \emph{Zeitschrift f\"ur Physik} \textbf{53} (1929), 840--856. \href{https://doi.org/10.1007/BF01341281}{doi:10.1007/BF01341281}
+\bibitem{Landauer} R.~Landauer, Irreversibility and heat generation in the computing process, \emph{IBM Journal of Research and Development} \textbf{5} (1961), 183--191. \href{https://doi.org/10.1147/rd.53.0183}{doi:10.1147/rd.53.0183}
+\bibitem{Bennett73} C.~H.~Bennett, Logical reversibility of computation, \emph{IBM Journal of Research and Development} \textbf{17} (1973), 525--532. \href{https://doi.org/10.1147/rd.176.0525}{doi:10.1147/rd.176.0525}
+\bibitem{Bennett82} C.~H.~Bennett, The thermodynamics of computation: a review, \emph{International Journal of Theoretical Physics} \textbf{21} (1982), 905--940. \href{https://doi.org/10.1007/BF02084158}{doi:10.1007/BF02084158}
+\bibitem{Lamport} L.~Lamport, Time, clocks, and the ordering of events in a distributed system, \emph{Communications of the ACM} \textbf{21} (1978), 558--565. \href{https://doi.org/10.1145/359545.359563}{doi:10.1145/359545.359563}
+\bibitem{Causal} L.~Bombelli, J.~Lee, D.~Meyer, R.~D.~Sorkin, Space-time as a causal set, \emph{Physical Review Letters} \textbf{59} (1987), 521--524. \href{https://doi.org/10.1103/PhysRevLett.59.521}{doi:10.1103/PhysRevLett.59.521}
+\bibitem{LR} E.~H.~Lieb, D.~W.~Robinson, The finite group velocity of quantum spin systems, \emph{Communications in Mathematical Physics} \textbf{28} (1972), 251--257. \href{https://doi.org/10.1007/BF01645779}{doi:10.1007/BF01645779}
+\bibitem{Toffoli} T.~Toffoli, N.~H.~Margolus, Invertible cellular automata: a review, \emph{Physica D} \textbf{45} (1990), 229--253. \href{https://doi.org/10.1016/0167-2789(90)90185-R}{doi:10.1016/0167-2789(90)90185-R}
+\bibitem{Kari} J.~Kari, Reversibility and surjectivity problems of cellular automata, \emph{Journal of Computer and System Sciences} \textbf{48} (1994), 149--182. \href{https://doi.org/10.1016/S0022-0000(05)80025-X}{doi:10.1016/S0022-0000(05)80025-X}
+\bibitem{Yang} J.~Yang, A reversibility characterization of locally finite groups by cellular automata, preprint (2026). \href{https://arxiv.org/abs/2606.29958}{arXiv:2606.29958}
+\bibitem{Vlasov} A.~Yu.~Vlasov, Modelling reliability of reversible circuits with 2D second-order cellular automata, \emph{Physica D} \textbf{464} (2024), 134186. \href{https://doi.org/10.1016/j.physd.2024.134186}{doi:10.1016/j.physd.2024.134186}
+\bibitem{Ashby} W.~R.~Ashby, Requisite variety and its implications for the control of complex systems, \emph{Cybernetica} \textbf{1} (1958), 83--99; reprinted in \emph{Facets of Systems Science}, Springer, 1991, 405--417. \href{https://doi.org/10.1007/978-1-4899-0718-9_28}{doi:10.1007/978-1-4899-0718-9\_28}
+\bibitem{TL} H.~Touchette, S.~Lloyd, Information-theoretic limits of control, \emph{Physical Review Letters} \textbf{84} (2000), 1156--1159. \href{https://doi.org/10.1103/PhysRevLett.84.1156}{doi:10.1103/PhysRevLett.84.1156}
+\bibitem{SU} T.~Sagawa, M.~Ueda, Second law of thermodynamics with discrete quantum feedback control, \emph{Physical Review Letters} \textbf{100} (2008), 080403. \href{https://doi.org/10.1103/PhysRevLett.100.080403}{doi:10.1103/PhysRevLett.100.080403}
+\bibitem{Chiuchiu} D.~Chiuchi\`u, M.~L\'opez-Su\'arez, I.~Neri, M.~C.~Diamantini, L.~Gammaitoni, Cost of remembering a bit of information, \emph{Physical Review A} \textbf{97} (2018), 052108. \href{https://doi.org/10.1103/PhysRevA.97.052108}{doi:10.1103/PhysRevA.97.052108}
+\bibitem{Sagawa} T.~Sagawa, Thermodynamic and logical reversibilities revisited, \emph{Journal of Statistical Mechanics: Theory and Experiment} (2014), P03025. \href{https://doi.org/10.1088/1742-5468/2014/03/P03025}{doi:10.1088/1742-5468/2014/03/P03025}
+\bibitem{ChenLimmer} S.~W.~Chen, D.~T.~Limmer, Optimal control of bit erasure in stochastic random access memory, \emph{PRX Energy} \textbf{5} (2026), 023011. \href{https://doi.org/10.1103/bmsv-mlq5}{doi:10.1103/bmsv-mlq5}
+\bibitem{Tanabe} K.~Tanabe, Thermodynamic limits of information storage under persistent noise, preprint (2026). \href{https://arxiv.org/abs/2611.35518}{arXiv:2611.35518}
+\bibitem{Braverman} M.~Braverman, J.~Schneider, C.~Rojas, Space-bounded Church--Turing thesis and computational tractability of closed systems, \emph{Physical Review Letters} \textbf{115} (2015), 098701. \href{https://doi.org/10.1103/PhysRevLett.115.098701}{doi:10.1103/PhysRevLett.115.098701}
+\bibitem{Zhang} S.~Zhang, Events as spacetime anchors: local irreversibility at the interface of quantum field theory and relativity, \emph{Annals of Physics} (2026), 170631. \href{https://doi.org/10.1016/j.aop.2026.170631}{doi:10.1016/j.aop.2026.170631}
+\bibitem{AMP} P.~Arrighi, S.~Martiel, S.~Perdrix, Reversible causal graph dynamics: invertibility, block representation, vertex-preservation, \emph{Natural Computing} \textbf{19} (2020), 157--178. \href{https://doi.org/10.1007/s11047-019-09768-0}{doi:10.1007/s11047-019-09768-0}
+\bibitem{Thumann} M.~C.~Thumann, D.~Soloveichik, Energy-optimal scheduling for clocked reversible computing, preprint (2026). \href{https://arxiv.org/abs/2610.24435}{arXiv:2610.24435}
+\bibitem{Jackson} A.~Jackson, Memory as a temporal resource: lifetime contracts for multi-retention systems, preprint (2026). \href{https://arxiv.org/abs/2611.09518}{arXiv:2611.09518}
+\bibitem{Mihajlovic} G.~Mihajlovi\'c, N.~Smith, T.~Santos, J.~Li, B.~D.~Terris, J.~A.~Katine, Thermal stability for domain wall mediated magnetization reversal in perpendicular STT MRAM cells with W insertion layers, \emph{Applied Physics Letters} \textbf{117} (2020), 242404. \href{https://doi.org/10.1063/5.0023852}{doi:10.1063/5.0023852}
+\bibitem{Weller} D.~Weller, A.~Moser, Thermal effect limits in ultrahigh-density magnetic recording, \emph{IEEE Transactions on Magnetics} \textbf{35} (1999), 4423--4439. \href{https://doi.org/10.1109/20.809134}{doi:10.1109/20.809134}
+\bibitem{Evans} R.~F.~L.~Evans, R.~W.~Chantrell, U.~Nowak, A.~Lyberatos, H.-J.~Richter, Thermally induced error: density limit for magnetic data storage, \emph{Applied Physics Letters} \textbf{100} (2012), 102402. \href{https://doi.org/10.1063/1.3691196}{doi:10.1063/1.3691196}
+\bibitem{Richter} H.~J.~Richter, A.~Lyberatos, U.~Nowak, R.~F.~L.~Evans, R.~W.~Chantrell, The thermodynamic limits of magnetic recording, \emph{Journal of Applied Physics} \textbf{111} (2012), 033909. \href{https://doi.org/10.1063/1.3681297}{doi:10.1063/1.3681297}
+\bibitem{Albrecht} T.~R.~Albrecht \emph{et al.}, Bit-patterned magnetic recording: theory, media fabrication, and recording performance, \emph{IEEE Transactions on Magnetics} \textbf{51} (2015), no.~5, 1--42. \href{https://doi.org/10.1109/TMAG.2015.2397880}{doi:10.1109/TMAG.2015.2397880}; \href{https://arxiv.org/abs/1503.06664}{arXiv:1503.06664}
+\bibitem{Arimoto} S.~Arimoto, On the converse to the coding theorem for discrete memoryless channels, \emph{IEEE Transactions on Information Theory} \textbf{19} (1973), 357--359. \href{https://doi.org/10.1109/TIT.1973.1055007}{doi:10.1109/TIT.1973.1055007}
+\bibitem{PV} Y.~Polyanskiy, S.~Verd\'u, Arimoto channel coding converse and R\'enyi divergence, \emph{48th Annual Allerton Conference on Communication, Control, and Computing} (2010), 1327--1333. \href{https://doi.org/10.1109/ALLERTON.2010.5707067}{doi:10.1109/ALLERTON.2010.5707067}
+\bibitem{PPV} Y.~Polyanskiy, H.~V.~Poor, S.~Verd\'u, Channel coding rate in the finite blocklength regime, \emph{IEEE Transactions on Information Theory} \textbf{56} (2010), 2307--2359. \href{https://doi.org/10.1109/TIT.2010.2043769}{doi:10.1109/TIT.2010.2043769}
+\bibitem{Shannon} C.~E.~Shannon, A mathematical theory of communication, \emph{Bell System Technical Journal} \textbf{27} (1948), 379--423. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{doi:10.1002/j.1538-7305.1948.tb01338.x}
+\bibitem{BCH} R.~C.~Bose, D.~K.~Ray-Chaudhuri, On a class of error correcting binary group codes, \emph{Information and Control} \textbf{3} (1960), 68--79. \href{https://doi.org/10.1016/S0019-9958(60)90287-4}{doi:10.1016/S0019-9958(60)90287-4}
+\bibitem{Vogler} C.~Vogler, F.~Bruckner, D.~Suess, C.~Dellago, Calculating thermal stability and attempt frequency of advanced recording structures without free parameters, \emph{Journal of Applied Physics} \textbf{117} (2015), 163907. \href{https://doi.org/10.1063/1.4918902}{doi:10.1063/1.4918902}
+\bibitem{Almudallal} A.~M.~Almudallal, J.~I.~Mercer, J.~P.~Whitehead, M.~L.~Plumer, J.~van~Ek, T.~J.~Fal, Thermally activated switching at long time scales in exchange-coupled magnetic grains, \emph{Physical Review B} \textbf{92} (2015), 134418. \href{https://doi.org/10.1103/PhysRevB.92.134418}{doi:10.1103/PhysRevB.92.134418}
+\bibitem{Mazumdar} A.~Mazumdar, A.~Barg, N.~Kashyap, Coding for high-density recording on a 1-D granular magnetic medium, \emph{IEEE Transactions on Information Theory} \textbf{57} (2011), 7403--7417. \href{https://doi.org/10.1109/TIT.2011.2158514}{doi:10.1109/TIT.2011.2158514}
+\bibitem{Peng} S.~Peng, C.~Deng, Y.~Zou, R.~Li, Commitment depth and the lifetime of nearly irreversible decisions in stochastic reaction networks, preprint (2026). \href{https://arxiv.org/abs/2612.00935}{arXiv:2612.00935}
+\bibitem{Augusiak} R.~Augusiak, M.~Demianowicz, A.~Ac\'in, Local hidden-variable models for entangled quantum states, \emph{Journal of Physics A: Mathematical and Theoretical} \textbf{47} (2014), 424002. \href{https://doi.org/10.1088/1751-8113/47/42/424002}{doi:10.1088/1751-8113/47/42/424002}
+\bibitem{Bekenstein} J.~D.~Bekenstein, Universal upper bound on the entropy-to-energy ratio for bounded systems, \emph{Physical Review D} \textbf{23} (1981), 287--298. \href{https://doi.org/10.1103/PhysRevD.23.287}{doi:10.1103/PhysRevD.23.287}
+\bibitem{P50} E.~S.~Brooke, \emph{A Finite Foundation for Quantum Mechanics from Bits and Records}, APF Paper~50, version~1.0, 2026. \href{https://doi.org/10.5281/zenodo.25728551}{doi:10.5281/zenodo.25728551}
+\bibitem{Hahn} E.~L.~Hahn, Spin echoes, \emph{Physical Review} \textbf{80} (1950), 580--594. \href{https://doi.org/10.1103/PhysRev.80.580}{doi:10.1103/PhysRev.80.580}
+\bibitem{Peres} A.~Peres, Stability of quantum motion in chaotic and regular systems, \emph{Physical Review A} \textbf{30} (1984), 1610--1615. \href{https://doi.org/10.1103/PhysRevA.30.1610}{doi:10.1103/PhysRevA.30.1610}
+\bibitem{Loschmidt} A.~Goussev, R.~A.~Jalabert, H.~M.~Pastawski, D.~A.~Wisniacki, Loschmidt echo and time reversal in complex systems, \emph{Philosophical Transactions of the Royal Society A} \textbf{374} (2016), 20150383. \href{https://doi.org/10.1098/rsta.2015.0383}{doi:10.1098/rsta.2015.0383}
+\bibitem{Bell} J.~S.~Bell, On the Einstein Podolsky Rosen paradox, \emph{Physics Physique Fizika} \textbf{1} (1964), 195--200. \href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{doi:10.1103/PhysicsPhysiqueFizika.1.195}
+\bibitem{CHSH} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, R.~A.~Holt, Proposed experiment to test local hidden-variable theories, \emph{Physical Review Letters} \textbf{23} (1969), 880--884. \href{https://doi.org/10.1103/PhysRevLett.23.880}{doi:10.1103/PhysRevLett.23.880}
+\bibitem{Fine} A.~Fine, Hidden variables, joint probability, and the Bell inequalities, \emph{Physical Review Letters} \textbf{48} (1982), 291--295. \href{https://doi.org/10.1103/PhysRevLett.48.291}{doi:10.1103/PhysRevLett.48.291}
+\bibitem{Tsirelson} B.~S.~Cirel'son (Tsirelson), Quantum generalizations of Bell's inequality, \emph{Letters in Mathematical Physics} \textbf{4} (1980), 93--100. \href{https://doi.org/10.1007/BF00417500}{doi:10.1007/BF00417500}
+\bibitem{Hensen} B.~Hensen \emph{et al.}, Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres, \emph{Nature} \textbf{526} (2015), 682--686. \href{https://doi.org/10.1038/nature15759}{doi:10.1038/nature15759}
+\bibitem{Giustina} M.~Giustina \emph{et al.}, Significant-loophole-free test of Bell's theorem with entangled photons, \emph{Physical Review Letters} \textbf{115} (2015), 250401. \href{https://doi.org/10.1103/PhysRevLett.115.250401}{doi:10.1103/PhysRevLett.115.250401}
+\bibitem{Shalm} L.~K.~Shalm \emph{et al.}, Strong loophole-free test of local realism, \emph{Physical Review Letters} \textbf{115} (2015), 250402. \href{https://doi.org/10.1103/PhysRevLett.115.250402}{doi:10.1103/PhysRevLett.115.250402}
+\bibitem{Toner} B.~F.~Toner, D.~Bacon, Communication cost of simulating Bell correlations, \emph{Physical Review Letters} \textbf{91} (2003), 187904. \href{https://doi.org/10.1103/PhysRevLett.91.187904}{doi:10.1103/PhysRevLett.91.187904}
+\end{thebibliography}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Additive costs and independent parts}\label{sec:elem}
+\setcounter{theorem}{1}
+
+\subsection{Additive costs}
+
+Let there be finitely many tasks $i=1,\dots,m$. A way to carry out all of them consists of one way for each task. Let $A\ne\varnothing$ be the set of joint ways that are possible, and let $A_i$ be the set of ways for task $i$ that occur in some member of $A$.
+
+\begin{theorem}[additive costs]\label{S2}
+\begin{enumerate}[label=(\alph*)]
+\item Let every combination of ways $w_i\in A_i$ belong to $A$, let the cost of a joint way be the sum of the costs of its members, and let $c_i$ be the infimum of the costs in $A_i$. Then the infimum of the costs in $A$ is $\sum_ic_i$.
+\item If for every way to carry out one task there is a way to carry out another at no greater cost, then the least cost of the other is not greater.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Every cost in $A$ is at least $\sum c_i$. Let $b$ be a lower bound of the costs in $A$. For $\delta>0$ choose for each $i$ a way in $A_i$ with a cost below $c_i+\delta/(m+1)$. The combination is in $A$, so that $b\le\sum c_i+\delta$. Since $\delta$ was arbitrary, $b\le\sum c_i$. (b) The least cost of the other task is not greater than any cost of the first.
+\end{proof}
+\formal{\lean{least\_costs\_add} (A); \lean{forgetting\_never\_costs\_more} (C)}
+
+In (b) the other task may be the first with a part of its requirements omitted. A task does not become more expensive if less is required. This does not apply to the removal of a record, which is an operation with a cost of its own. If two tasks share a device, costs do not add (Example~\ref{ex:amp}).
+
+\begin{theorem}[price by number]\label{S3}
+If $f:\N\to\R$ satisfies $f(a+b)=f(a)+f(b)$ for all $a,b$, then $f(k)=kf(1)$. If the price of a set of records depends only on their number, and the prices of sets without a common record add, then $J(A)=|A|\,J(\{r\})$ for any record $r$.
+\end{theorem}
+\begin{proof}
+$f(0)=0$ because $f(0)=2f(0)$, and $f(k+1)=f(k)+f(1)$.
+\end{proof}
+\formal{\lean{theorem3} (W)}
+
+The statement is elementary. It is included because it is easily used without its two conditions. The assumptions do not require that all records have the same cost. Admissible sets need not have an admissible union (Example~\ref{ex:coats}).
+
+\subsection{Independent parts}\label{sec:apartS}
+
+Let $I$ be a set of parts, $X_i$ the set of conditions of part $i$, and $A\subseteq\prod_iX_i$ the set of allowed conditions of the whole. Let $A_i=\{x_i:x\in A\}$ be the set of conditions of part $i$ that occur. Let $T_i$ be a set of tests on $X_i$ and $b_i:X_i\to\R$ a cost.
+\begin{enumerate}[label=(L\arabic*),leftmargin=3em]
+\item \emph{Local tests.} The tests on the whole are the functions $x\mapsto t(x_i)$ with $i\in I$ and $t\in T_i$, all of them and no others.
+\item \emph{Free combination.} If $c^{(i)}\in A$ for each $i$, then the $x$ with $x_i=c^{(i)}_i$ for all $i$ is in $A$.
+\item \emph{Additive costs.} $I$ is finite, and the cost of $x$ is $\sum_ib_i(x_i)$.
+\end{enumerate}
+
+\begin{theorem}[locality]\label{S4}
+\begin{enumerate}[label=(\alph*)]
+\item If \emph{(L1)} holds, two conditions of the whole are distinguished if and only if their conditions at some part are. The map that takes the state of a whole in $A$ to the states of its parts is therefore one-to-one.
+\item If \emph{(L1)} and \emph{(L2)} hold, this map is onto: the states of the whole in $A$ correspond one to one to the choices of a state in $A_i$ for each $i$.
+\item If \emph{(L2)} and \emph{(L3)} hold and $C_i=\sup b_i(A_i)$ is finite for each $i$, the supremum of the cost on $A$ is $\sum_iC_i$. The corresponding statement holds for the infimum.
+\item For $f:X_i\to X_i$ let $F$ be the operation that replaces $x_i$ by $f(x_i)$ and leaves all other parts as they are, and let $G$ be such an operation at a part $j\ne i$. Then $F(x)_j=x_j$, the operations $F$ and $G$ commute, and under \emph{(L3)} $F$ changes the cost by $b_i(f(x_i))-b_i(x_i)$.
+\item If every part has a budget $C_i$ of its own and $A=\{x:b_i(x_i)\le C_i\text{ for all }i\}$, then \emph{(L2)} holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is the definition of the tests in (L1). (b) Given a state in $A_i$ for each $i$, choose $c^{(i)}\in A$ whose condition at $i$ has this state. By (L2) their combination is in $A$, and it is mapped to the given states. (c) No cost exceeds $\sum C_i$. For $\delta>0$ choose $c^{(i)}\in A$ with $b_i(c^{(i)}_i)>C_i-\delta/(|I|+1)$, and combine them. The infimum is Theorem~\ref{S2}(a). (d) and (e) follow from the definitions.
+\end{proof}
+\formal{\lean{told\_apart\_at\_a\_part}, \lean{the\_parts\_settle\_the\_whole}, \lean{the\_whole\_is\_the\_parts}, \lean{budgets\_add}, \lean{least\_costs\_add}, \lean{one\_part\_at\_a\_time}, \lean{the\_bill\_changes\_there}, \lean{a\_budget\_each} (A)}
+
+The three properties are sufficient. They are not necessary in every case, but none of them can be omitted from the theorem (Examples~\ref{ex:purse}--\ref{ex:together}). The theorem concerns definite conditions and does not extend to the case in which only frequencies of pairs are given (Example~\ref{ex:corr}).
+
+\begin{proposition}[several places]\label{prop:places}
+Let $m$ places have prices $J_1,\dots,J_m$ that satisfy Assumptions~\ref{A1S} and~\ref{MDS} with the same $C$ and $\e$. If place $i$ holds the set $B_i$ of records, then $\sum_i|B_i|\le mC/\e$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{S1}(b) at each place.
+\end{proof}
+\formal{\lean{more\_than\_one\_is\_needed} (W)}
+
+\subsection{Examples}
+
+The first two examples concern Theorems~\ref{S1} and~\ref{S2}. The next three show that none of the three properties can be omitted from Theorem~\ref{S4}, and the last concerns frequencies.
+
+\begin{example}[a shared amplifier]\label{ex:amp}
+Two measurements use one amplifier. The first costs $a+c$ and the second $b+c$, where $c>0$ is the cost of the amplifier. Both cost $a+b+c<(a+c)+(b+c)$. The condition of (a) that fails is that costs add.
+\end{example}
+\begin{example}[demands that cannot be met together]\label{ex:coats}
+Let prices add, let each of three records cost one unit, and let $C=2$. Every set of two is admissible, and the set of three is not. By Theorem~\ref{S1}(a) the admissible sets contain with each set all its subsets. Such a family is in general not closed under unions, and this is not a sign of quantum mechanics. It occurs whenever three objects compete for two places.
+\end{example}
+\begin{example}[one budget for both]\label{ex:purse}
+Two parts with $X_1=X_2=\{0,1\}$ share a budget of one unit, so that $A=\{(0,0),(0,1),(1,0)\}$. Then $(0,1)$ and $(1,0)$ are in $A$ and their combination $(1,1)$ is not. (L2) fails. There are three states and not $2\times2$. Each part can hold one unit, and the whole can hold one and not two.
+\end{example}
+\begin{example}[a test of both]\label{ex:both}
+Let the only test on a pair of bits be whether they agree. It distinguishes $(0,0)$ from $(0,1)$, and there is no test on either member alone. (L1) fails, and with it (a).
+\end{example}
+\begin{example}[a cost of the combination]\label{ex:together}
+Let all four pairs of bits be allowed, with the cost $x_1+x_2+x_1x_2$. The largest cost of either part alone is $1$. The largest cost of the whole is $3$ and not $2$. (L3) fails, and with it (c).
+\end{example}
+\begin{example}[correlation]\label{ex:corr}
+A box contains pairs of bits. In one box $(0,0)$ and $(1,1)$ occur twice each, and in another each of the four pairs occurs once. In both boxes each value occurs twice at the first place and twice at the second. The boxes differ, and no count at one place shows it.
+\end{example}
+
+\section{Two proofs}\label{sec:proofmany}
+
+\begin{proof}[Proof of Proposition~\ref{prop:states}]
+(a) By induction along the run. If $u$ and $u'$ are in the same state, so are $f(u)$ and $f(u')$, since $t(f(u))=(t\circ f)(u)$. (b) If $y\Gen z$ and $z$ is in the state of $x$, then $\rec(x)\subseteq\rec(y)\subseteq\rec(z)=\rec(x)$. (c) One direction is (b). For the other let $x=x_0\to\dots\to x_n=y$ with $\rec(y)=\rec(x)$. All $\rec(x_i)$ are equal. From $x_n$ a condition in the state of $x_{n-1}$ is reached, from there by (a) and the hypothesis one in the state of $x_{n-2}$, and so on.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:many}]
+\emph{A moment of order $a>1$.} Let $P(y|x)$ be the probability that the grains written as $x$ are found as $y$, let $w_m(x)$ be the rule of writing, and $D(y)$ the value named by the reader. With $g(y)=\sum_xw_{D(y)}(x)P(y|x)$ the hypothesis is $2^N(1-\eta)\le\sum_yg(y)$. The function $z\mapsto z^a$ is convex. Applied to the $2^M$ findings $y$, and then to the writings $x$, this gives
+\begin{align}
+\bigl(2^N(1-\eta)\bigr)^a&\le2^{M(a-1)}\sum_yg(y)^a\le2^{M(a-1)}\sum_m\sum_xw_m(x)\sum_yP(y|x)^a\nonumber\\
+&=2^{M(a-1)}\,2^N\prod_i\bigl(p_i^a+(1-p_i)^a\bigr).
+\end{align}
+In logarithms, $N\le\sum_i\kappa_a(p_i)+\frac a{a-1}\lambda$ with $\kappa_a(p)=1+\frac1{a-1}\log_2(p^a+(1-p)^a)$.
+
+\emph{Comparison with the capacity.} We show that $\kappa_a(p)\le a\,\kappa(p)$. For $p=0$ both $\kappa_a$ and $\kappa$ are $1$. Otherwise let $1-2p=\tanh w$ with $w\ge0$. Then $(a-1)\ln2\;\kappa_a=\ln\cosh aw-a\ln\cosh w$ and $\ln2\;\kappa=w\tanh w-\ln\cosh w$. The function $a(a-1)\ln2\;\kappa-(a-1)\ln2\;\kappa_a$ of $w$ vanishes at $w=0$, and its derivative is
+\begin{equation}
+a\Bigl[\tanh w+\frac{(a-1)w}{\cosh^2w}-\tanh aw\Bigr]\ \ge\ 0 ,
+\end{equation}
+because $\tanh$ is concave for positive arguments and lies below its tangent at $w$.
+
+\emph{The best order.} With $I=\sum_i\kappa(p_i)$ we have $N\le aI+\frac a{a-1}\lambda$ for all $a>1$. The infimum of the right side is $(\sqrt I+\sqrt\lambda)^2$, for $a-1=\sqrt{\lambda/I}$ if both are positive. This is \eqref{eq:roots}.
+
+\emph{The numbers.} It remains to show that $(\ell+6)\,\kappa(p)\le x$ for $x\ge1$, $u=Re^{-x}$ and $p=\frac12(1-e^{-u})$, since $\kappa$ decreases with $p$ and vanishes at $\frac12$. Here $x=\ell-\ln u$ and $\ell\ge36.8$. If $u>0.3$, use $\ln2\;\kappa(p)\le(1-2p)^2=e^{-2u}$. If $u\le0.3$, then $p\le0.15$ and $\ln u\le\ln2p+3p$, and with $-(1-p)\ln(1-p)\ge p(1-p)$ the claim follows from
+\begin{equation}
+6.6932\ \le\ (1+61.7\,p)\ln\tfrac1p+61.7\,p(1-p)-3p .
+\end{equation}
+This holds because $\ln\frac1p\ge n+1-e^np$, used with $n=6$ for $p\le0.0055$, with $n=5$ for $0.0055<p\le0.025$, and with $n=3$ for larger $p$.
+\end{proof}
+
+\section{The formal files}\label{sec:lean}
+
+Below each numbered result of the text its formal counterparts are named. The letter in brackets refers to Table~\ref{tab:lean}. Files M, R, K and N use the definition of the model from the files of Paper~50. The names in the files are informal, and every statement has a short explanation beside it.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{The files.}\label{tab:lean}
+\begin{tabular}{@{}c@{\ \ }l>{\raggedright\arraybackslash}p{1.35in}@{\quad}c@{\ \ }ll@{}}
+\toprule & File & Contents & & File & Contents\\\midrule
+W & \lean{WhatCannotBeUndone} & Theorems \ref{S1}, \ref{S3}, \ref{S5}, \ref{S7}, \ref{S12}; Prop.~\ref{prop:places} & H & \lean{HowManyAltogether} & Prop.~\ref{prop:altogether}\\
+C & \lean{WhatAChangeCosts} & Theorems \ref{S1}(c), \ref{S2}(b), \ref{S6} & S & \lean{BackToTheState} & Prop.~\ref{prop:states}\\
+A & \lean{ThingsApart} & Theorems \ref{S2}(a), \ref{S4} & E & \lean{AFloorForEveryWay} & ways, eq.~\eqref{eq:reader}\\
+F & \lean{AFieldDoesNotHelp} & eq.~\eqref{eq:reader}, fields & V & \lean{WhatAGrainIsWorth} & Props.~\ref{prop:film}, \ref{prop:many}\\
+B & \lean{WhichRecordsAreHeld} & Sec.~\ref{sec:held} & L & \lean{AsNearAsACodeCanCome} & Prop.~\ref{prop:many}\\
+D & \lean{AsLongAsNothingDisturbs} & Prop.~\ref{prop:hist} & & & \\
+G & \lean{ToGoOnItHasToForget} & Theorems \ref{S1}(d), \ref{S7}(c) & M & \lean{TheStripsMeetIt} & Theorem \ref{S14}\\
+P & \lean{WhereRecordsAreMade} & Theorem \ref{S7}(a), (b); Prop.~\ref{prop:merge} & K & \lean{TheMarkCanBeRead} & Prop.~\ref{prop:mark}\\
+T & \lean{TimeReversalIsLocal} & Theorems \ref{S8}--\ref{S11} & R & \lean{TheModelCorrects} & Prop.~\ref{prop:corrects}(a), (c)\\
+O & \lean{OneSharedRecord} & Theorem \ref{S13}; Prop.~\ref{prop:note} & N & \lean{NoMoreThanTheMemory} & Prop.~\ref{prop:corrects}(b)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{sloppypar}\noindent The counterparts of the examples are \ref{ex:amp} \lean{one\_amplifier} (O), \ref{ex:coats} \lean{three\_coats\_and\_two\_hooks} (O), \ref{ex:purse} \lean{one\_budget\_for\_both} (A), \ref{ex:both} \lean{a\_test\_of\_both} (O), \ref{ex:together} \lean{a\_bill\_for\_the\_two\_together} (A), \ref{ex:corr} \lean{a\_correlation\_is\_not\_in\_the\_parts} (A), \ref{ex:copy} \lean{a\_copy\_changes\_nothing\_here}, \lean{a\_correlation\_undone\_from\_one\_side}, \lean{what\_does\_the\_work} (W), and \ref{ex:order} \lean{the\_last\_one\_wins} (O). For the others the name is given in the text. Examples~\ref{ex:three} and~\ref{ex:premium}, and the remarks between the numbered results, have been verified by hand only.\end{sloppypar}
+
+The formal statements differ from those of the text in some details. The price is a real number for every finite set, and a value above $C$ takes the place of $\infty$. In Proposition~\ref{prop:corrects}(a) the disturbance is written as two steps, and in (b) as $d$ applications of $t$. In (b) the state at the start is included in the condition, as the case of no occasion. In Theorem~\ref{S1}(c) the bounds $N\le2^{|B|}$ and $|B|\le C/\e$ are proved, from which the last one follows. In Propositions~\ref{prop:film} and~\ref{prop:many} the volumes and barriers are given in units of $\kT/K$ and $\kT$, and a grain is reversed at least as often as stated there. In file F $r$ stands for $\tau/\tau_0$. In Proposition~\ref{prop:hist} the probabilities are those of finitely many outcomes. In Theorem~\ref{S5} the operations are a relation between conditions, and in Theorem~\ref{S13} the answers are truth values that stand for $1$ and $-1$.
+
+\section{Formal statements}\label{sec:formal}
+
+For comparison with the text we print some of the formal definitions and statements, without proofs and comments. The line breaks are ours.
+
+\paragraph{Proposition~\ref{prop:merge}(a)} (file P). The third hypothesis, \lean{among}, states that no operation leads out of the set on which it makes no record.
+\begin{lstlisting}
+def By (F : Set (S → S)) (x y : S) : Prop := ∃ f ∈ F, y = f x
+theorem where_there_is_a_way_back {F : Set (S → S)} (rec : S → Finset R)
+  (fin : ∀ f ∈ F, {x | rec (f x) = rec x}.Finite)
+  (among : ∀ f ∈ F, Set.MapsTo f {x | rec (f x) = rec x} {x | rec (f x) = rec x})
+  (one : ∀ f ∈ F, Set.InjOn f {x | rec (f x) = rec x}) : Reversible (By F) rec
+\end{lstlisting}
+
+\paragraph{Proposition~\ref{prop:many}} (files E and V). A \lean{Way} consists of the rule \lean{write}, whose values are probabilities, and the function \lean{read}.
+\begin{lstlisting}
+def found (p : ι → ℝ) (x y : ι → Bool) : ℝ := ∏ i, if x i = y i then 1 - p i else p i
+def Way.right (w : Way N ι) (p : ι → ℝ) : ℝ :=
+  (∑ m, ∑ x, ∑ y, if w.read y = m then w.write m x * found p x y else 0) / 2 ^ N
+theorem many_records (w : Way N ι) (long : 10 ^ 16 ≤ R) (b v : ι → ℝ) (v0 : ∀ i, 0 ≤ v i)
+  (bar : ∀ i, b i ≤ v i) (p : ι → ℝ) (p0 : ∀ i, 0 ≤ p i) (p1 : ∀ i, p i ≤ 1 / 2)
+  (grain : ∀ i, (1 ≤ b i ∧ (1 - Real.exp (-(R * Real.exp (-b i)))) / 2 ≤ p i) ∨ p i = 1 / 2)
+  (e0 : 0 ≤ η) (hη : η < 1) (right : 1 - η ≤ w.right p) :
+  √N ≤ √((∑ i, v i) / (Real.log R + 6)) + √(Real.log (1 / (1 - η)) / Real.log 2)
+\end{lstlisting}
+
+\paragraph{Theorem~\ref{S11}(a), (b), (d)} (file T). A history is a list with the last entry first, and \lean{kept} is the condition of the memory after it. In \lean{pass} the memory has $m+1$ cells.
+\begin{lstlisting}
+def kept (H : S × E → S × E) (d : S → S) (z : S) (e : E) : List Bool → E
+  | [] => e | b :: l => (H (if b then d z else z, kept H d z e l)).2
+def PutsRight (H : S × E → S × E) (d : S → S) (z : S) (e : E) (N : ℕ) : Prop :=
+  ∀ l : List Bool, l.length < N → ∀ b : Bool, (H (if b then d z else z, kept H d z e l)).1 = z
+theorem the_keeper_holds_the_story (undoable : Function.Injective H) (moves : d z ≠ z) (right : PutsRight H d z e N) :
+  ∀ l l' : List Bool, l.length ≤ N → l.length = l'.length → kept H d z e l = kept H d z e l' → l = l'
+theorem a_finite_budget_puts_right_only_so_many {H : S × (Fin n → Bool) → S × (Fin n → Bool)}
+  (undoable : Function.Injective H) (moves : d z ≠ z) (right : PutsRight H d z e N)
+  (pos : 0 < ε) (a1 : ε * n ≤ C) : N ≤ n ∧ (N : ℝ) ≤ C / ε
+def pass (a : Bool × (Fin (m + 1) → Bool)) := (a.2 (Fin.last m), Fin.cons a.1 fun i => a.2 i.castSucc)
+theorem and_that_many_it_does (m : ℕ) : Function.Injective (pass (m := m)) ∧
+  PutsRight (pass (m := m)) not false (fun _ => false) (m + 1)
+theorem the_story_can_be_read (m : ℕ) : ∀ (l : List Bool) (i : Fin (m + 1)),
+  kept (pass (m := m)) not false (fun _ => false) l i = l.getD i.val false
+\end{lstlisting}
+
+The remaining statements concern the model of Sec.~\ref{sec:modelS}. A strip is called a ring in the files, the reference is ring $0$ of a page, and the $n$ strips are its rings $1$ to $n$. The bits $p$ and $q$ are the values \lean{false} and \lean{true} of the second member of an \lean{Output}. The set $R$ is \lean{book}, the value $y_a$ is \lean{reads a}, $t$ is \lean{turn}, and a step or an exchange that is prevented is described by \lean{held}.
+
+\needspace{14\baselineskip}\paragraph{The model} (files of Paper~50 \cite{P50}).
+\begin{lstlisting}
+def turn (p : Bool × Bool) : Bool × Bool := (!p.2, p.1)
+def told (r x : Place) : Place := match r with
+  | (false, false) => x | (true, false) => (x.2, !x.1) | (true, true) => (!x.1, !x.2) | (false, true) => (!x.2, x.1)
+structure Page (n : ℕ) where  ring : Bits (n + 1)   book : Finset (Output n)
+def Page.reads (P : Page n) : Bits n := fun a => told (P.ring 0) (P.ring a.succ)
+def Page.shows (P : Page n) (o : Output n) : Bool := side o.2 (P.reads o.1)
+def Stopped (B : Finset (Output n)) : Line n m → Prop
+  | .hold s => ∃ o ∈ B, Moves σ s 0 ∨ Moves σ s o.1.succ | .record _ => False
+def cross (ℓ : Line n m) (P : Page n) : Page n :=
+  if Stopped σ P.book ℓ then held ℓ P else match ℓ with
+  | .hold s => { P with ring := step σ s P.ring }
+  | .record o => if P.shows o then { P with book := insert o P.book } else P
+def Page.True (P : Page n) : Prop := ∀ o ∈ P.book, P.shows o = true
+\end{lstlisting}
+
+\paragraph{Theorem~\ref{S14}(b)} (file M). Here \lean{Reach} is the relation $\Gen$, and \lean{crossed} relates two pages if one operation leads from the first to the second.
+\begin{lstlisting}
+theorem kept_and_reversible : Keeps (crossed σ) (fun P : Page n => P.book) ∧ Reversible (crossed σ) fun P : Page n => P.book
+def Keeps (step : S → S → Prop) (rec : S → Finset R) : Prop := ∀ x y, step x y → rec x ⊆ rec y
+def Reversible (step : S → S → Prop) (rec : S → Finset R) : Prop := ∀ x y, step x y → rec y = rec x → Reach step y x
+\end{lstlisting}
+
+\paragraph{Proposition~\ref{prop:mark}(a), (b)} (file K). The run \lean{own o.1 k} consists of $k$ steps of the strip of the bit $o$.
+\begin{lstlisting}
+theorem a_record_can_be_read (P : Page n) (t : P.True) (o : Output n) :
+  o ∈ P.book ↔ ∀ k : Fin 3, (run σ (own o.1 k) P).shows o = true
+theorem a_record_is_what_lasts (P : Page n) (t : P.True) (o : Output n) :
+  o ∈ P.book ↔ ∀ w : List (Line n m), (run σ w P).shows o = true
+\end{lstlisting}
+
+\paragraph{Proposition~\ref{prop:corrects}(a)} (file R). The page has $k+1$ strips and the reference. The system is the strip with the index \lean{0} among the strips, which is strip $1$ of the text.
+\begin{lstlisting}
+def round (k : ℕ) (b : Bool) : List (Step (k + 1) 1) := (if b then [.inl 0, .inl 0] else []) ++ [.inr 0]
+theorem the_model_corrects (k : ℕ) : ∃ (σ : Fin 1 → Equiv.Perm (Fin (k + 1 + 1))), ∀ l : List Bool, l.length ≤ k →
+  let P := run σ ((l.flatMap (round k)).map (onPage id)) (blank (holds k []))
+  P.reads 0 = (false, false) ∧ P.book = ∅ ∧ ∀ i : Fin k, P.shows (i.succ, false) = l.reverse.getD i false
+\end{lstlisting}
+
+\paragraph{Proposition~\ref{prop:corrects}(b)} (file N). The $n+2$ pairs include the reference, at place $r$. The system is at place $s$, and $w\,i$ is the sequence of steps and exchanges on occasion $i+1$.
+\begin{lstlisting}
+def disturbed (s : Fin M) (d : ℕ) (b : Bool) (x : Bits M) : Bits M := fun a => if a = s ∧ b = true then turn^[d] (x a) else x a
+def after (s : Fin M) (d : ℕ) (w : ℕ → List (Step M m)) (x : Bits M) (b : ℕ → Bool) : ℕ → Bits M
+  | 0 => x | i + 1 => steps σ (w i) (disturbed s d (b i) (after s d w x b i))
+theorem no_more_than_the_memory {n : ℕ} (σ : Fin m → Equiv.Perm (Fin (n + 2))) {r s : Fin (n + 2)} (rs : r ≠ s)
+  (d : Fin 4) (hd : d ≠ 0) (w : ℕ → List (Step (n + 2) m)) (x : Bits (n + 2)) (z : Place) (N : ℕ)
+  (corrects : ∀ (b : ℕ → Bool) (i : ℕ), i ≤ N → told (after σ s d w x b i r) (after σ s d w x b i s) = z) : N ≤ n
+\end{lstlisting}
+
+\paragraph{Proposition~\ref{prop:altogether}(a)} (file H). A \lean{Holding M k} is a set of at most $k$ of $M$ records together with a truth value for each of them.
+\begin{lstlisting}
+theorem how_many_altogether {M k N : ℕ} (stands : Fin N → Holding M k) (apart : Function.Injective stands) :
+  N ≤ ∑ j ∈ Finset.range (k + 1), M.choose j * 2 ^ j
+\end{lstlisting}
+
+\section{Names used in other papers of the series}\label{sec:names}
+
+Other papers of the series have names of their own for some of the results. Table~\ref{tab:names} states where they are found. If another paper requires more of a name than its entry states, this paper does not supply it.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.62in}>{\raggedright\arraybackslash}p{4.55in}@{}}
+\caption{Where to find what other papers cite from Paper~1.}\label{tab:names}\\
+\toprule Name & What this paper has\\\midrule\endfirsthead
+\toprule Name & What this paper has\\\midrule\endhead
+\bottomrule\endfoot
+A1, finite capacity; admissible & Assumption~\ref{A1S}. A set of records whose price does not exceed the budget is admissible.\\\addlinespace[1.5pt]
+MD, minimum distinction & Assumption~\ref{MDS}. A floor that grows with the number of records a task requires is Theorem~\ref{S1}(a). A floor for the whole of what is held, \eqref{eq:whole}, is weaker and is sufficient for the count.\\\addlinespace[1.5pt]
+$L_{\e^*}$, counting bound; chain rank & Theorem~\ref{S1}. Records are counted, and not distinctions.\\\addlinespace[1.5pt]
+$L_{\mathrm{cost}}$ & Theorem~\ref{S3}, under both of its conditions.\\\addlinespace[1.5pt]
+$L_{\mathrm{loc}}$, locality & Theorem~\ref{S4}, under (L1) to (L3), for definite conditions. It does not cover correlated states or states that are given by frequencies.\\\addlinespace[1.5pt]
+$L_{\mathrm{nc}}$, non-closure & Example~\ref{ex:coats}, a pattern that can occur and not a theorem that it must.\\\addlinespace[1.5pt]
+$L_{\mathrm{irr}}$, irreversibility & Theorem~\ref{S5}, under (K1) and (K2), with Theorems~\ref{S7} to~\ref{S12} and Propositions~\ref{prop:states} and~\ref{prop:merge}. Correlation alone does not make a change irreversible (Example~\ref{ex:copy}).\\\addlinespace[1.5pt]
+$L_\Delta$, interface term, joint-defense premium & The difference $\Delta(A,B)$ of \eqref{eq:delta}. It can have either sign.\\\addlinespace[1.5pt]
+Structural alignment; realignment and its cost & A state together with the records held in it. A change in which records are held, and the cost of this change, Theorem~\ref{S6}: at least $\e$ for each new record. A change that makes no record is not a realignment, and its cost is zero. The number of records released enters Theorem~\ref{S7}(c). No cost is assigned to a release.\\\addlinespace[1.5pt]
+Enforcement complexity $n(d)$; support-novel & The number of new records that a task requires; a new record.\\\addlinespace[1.5pt]
+Static-Sep, IJC, defender & A table that comes, or does not come, from one shared record (Definition~\ref{def:sharedS}).\\\addlinespace[1.5pt]
+Occupancy & That there are systems in nature whose tables do not come from one shared record. An experimental finding (Sec.~\ref{sec:sharedS}).\\\addlinespace[1.5pt]
+Quotient by continuation; contextual congruence & Conditions that no test distinguishes are one state (Sec.~\ref{sec:recS}). That this is preserved by further operations requires the closure of the tests that is stated there. The algebra of operations is treated in Paper~5.\\\addlinespace[1.5pt]
+A2, least cost; BW; PLEC & Rules of selection and a budget window, not used here. A paper that uses them states them.\\\addlinespace[1.5pt]
+$T_2$, $T_{\mathrm{adj}}$, $T_{\mathrm{alg}}$; Hilbert space, operators, Born's rule & Not here. See Papers~5 and~50 \cite{P50}.\\
+\end{longtable}}
+\end{document}

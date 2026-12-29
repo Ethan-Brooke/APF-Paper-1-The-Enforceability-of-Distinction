@@ -1,203 +1,103 @@
 # The Enforceability of Distinction
 
-> **Published editions and repository scope — reviewed 2026-12-24.** This repository contains companion materials for APF Paper 1. For the published text, exact-edition citations, and links to its supplements, start with [the Reading Room entry](https://admissibilityphysics.com/papers/paper-1/). The catalog currently lists main-paper version **5.15**, [DOI 10.5281/zenodo.22819512](https://doi.org/10.5281/zenodo.22819512).
->
-> For the wider corpus, use the [reading guide](https://admissibilityphysics.com/start-here.html), [topic routes](https://admissibilityphysics.com/topics.html), and [complete Reading Room](https://admissibilityphysics.com/reading-room.html). Bundled manuscripts, code and historical notes may predate this edition. Executable checks report computations, and their results must be interpreted at their stated scope.
+**Paper 1 of the [Admissibility Physics Framework](https://admissibilityphysics.com)**, by Ethan S. Brooke
 
+[Paper, version 6.4 (PDF)](paper/Paper_1_Enforceability_of_Distinction_v6.4.pdf) · [Technical Supplement, version 10.8 (PDF)](paper/Paper_1_Enforceability_of_Distinction_Supplement_v10.8.pdf) · [Proofs in Lean 4](Lean/README.md) · [For reviewers](REVIEWERS_GUIDE.md)
 
-## When does a distinction persist?
+[![Check the proofs](https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/actions/workflows/build.yml/badge.svg)](https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/actions/workflows/build.yml)
 
-In the ring example, recording an answer blocks a move that would change the recorded ring. Try the same move before and after recording.
+To distinguish two things is one task, and to keep them distinguished is another, which has a price. A notch in a tally stick, a bit in a memory and the mark left by an instrument are records in this sense. Each maintains a distinction, and each uses a part of a limited supply. The paper determines what follows from this, for any system that holds records.
 
-[The Quantum Chain V1.9](https://github.com/Ethan-Brooke/The-Quantum-Chain) verifies the reconstruction in Lean 4 for one system drawn in Spencer-Brown’s calculus. The trace rule gives each answer’s share of the recording cost. Its interpretation as a probability remains open.
+## What is assumed
 
-[Animated walkthrough](https://admissibilityphysics.com/) · [Try the record experiment](https://admissibilityphysics.com/#record-test) · [What V1.9 proves](https://admissibilityphysics.com/quantum-chain/#proof) · [How to cite this work](ai_context/CITING.md)
+1. **Finite budget.** What is held at one time never has a price above a fixed number *C*.
+2. **Least cost.** Every additional record raises the price by at least a fixed amount *ε* > 0.
 
-[AI reading entry point](START_HERE.md) · [Preserved previous README](history/github-refresh-2026-12-06/README.md)
+Where a theorem needs a further condition, the theorem states it. The most important one is **persistence**: no available operation removes a record. This is a condition on the operations that are available, and not a law of nature. A record can be undone in principle, if everything that carries it is returned to its initial condition.
 
-## Companion snapshot notes
+## What follows
 
-The following notes describe the checked-in companion edition. Use the published-edition links above for current claims and the complete corpus.
+- **The number of records.** At most *C*/*ε* records are held at the same time.
+- **An order of events.** If records persist, a change in which a record is made cannot be undone, and records put events in an order without the use of a clock. The price of a record plays no part in this.
+- **The number of steps that cannot be undone.** With persistence, at most *C*/*ε* steps of a history make a record. If, in addition, there is a way back whenever an operation makes no record, all other steps can be undone.
+- **Reversal is local.** A run that is confined to a region is undone there exactly when the region is as the run had left it. What has happened elsewhere is of no consequence.
+- **Correction fills a memory.** A reversible correction that restores a system after every history of *N* possible disturbances requires a memory with at least 2<sup>*N*</sup> conditions, and this bound is attained.
+- **Shared records.** Answers that two parties draw from one shared record satisfy Bell's inequality, which is violated in experiments.
 
-### Interactive Mathematical Appendix to Paper 1 of the Admissibility Physics Framework
+![The price of what is held rises by at least epsilon at each step that makes a record, and never exceeds C](figures/steps.png)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18439200.svg)](https://doi.org/10.5281/zenodo.18439200) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/blob/main/APF_Reviewer_Walkthrough.ipynb)
+*A history under persistence. The line shows the price of what is held. It rises by at least ε at every step that makes a record (heavy arrows) and never exceeds C. If there is a way back whenever no record is made, all other steps can be undone.*
 
-[Interactive Derivation DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/) · [Theorem Map](#theorem-mapping-table) · [Reviewers' Guide](REVIEWERS_GUIDE.md) · [The full APF corpus](#the-full-apf-corpus) · [Citation](#citation)
+![Order of events in a small system](figures/order_of_events.png)
 
-> **AI agents:** start with [`START_HERE.md`](START_HERE.md) — operational checklist that loads the framework context in 5–10 minutes. The corpus inventory and full file map are in [`ai_context/repo_map.json`](ai_context/repo_map.json).
+*The order of events in a small system. A frame contains the conditions in which the same records are held. Of two conditions of which each holds a record that the other lacks, neither is later.*
 
----
+## A case that can be measured
 
-## Why this codebase exists
+For a film of magnetic grains the assumptions can be worked out in numbers. Budget and cost are volumes. The values are written once, the film is left alone, and it is read once. Let the grains reverse independently according to the law of Arrhenius and Néel, with an attempt time of a nanosecond, and let *N* two-valued records be read correctly after ten years, all of them with a probability of 99 %.
 
-Argument-first technical paper of the Admissibility Physics Framework. From PLEC's four constitutive features (A1, MD, A2, BW) on FD1's enforcement-interface triple (S_Γ, 𝒟(Γ), C(Γ)), the body delivers two formal endpoints: the Sep/IJC classification of finite tested interfaces, and a noncommutative continuation structure on the (IJC) branch (the bridge L_Δ → T1 → T_adj → L_blk → T_alg). The standard ascent from this noncommutative continuation algebra to a complex Hilbert representation, the Born rule, and Tsirelson-type bounds is previewed and deferred to the quantum-structure paper. Companion: standalone formal-foundation supplement (v8.8, concept DOI 10.5281/zenodo.19714957) carrying the Sep/IJC Representation Theorem as a finite-Boolean-feasibility biconditional.
+| Volume for each record, in units of *k*<sub>B</sub>*T*/*K* | |
+|---|---|
+| Least value for every way of writing and reading, error-correcting codes included | 44 |
+| An explicit code, for each of 5 × 10<sup>13</sup> records | 48.7 |
+| One grain for each record, in the same film | 76 |
 
-This repository is the executable audit layer for the symbolic proofs in this paper.  Every theorem in the manuscript traces to a named `check_*` function that exercises the claim at concrete representative values; the symbolic proof itself lives in the manuscript and its Technical Supplement.  Numerical agreement at concrete values is a sanity check, not a proof — see Paper~0 v4.4 §`sec:codebase` for the canonical trust-control discipline.
+Here *K* is the energy of anisotropy per volume. A film that kept its records under these conditions with less than 44 units for each would show that one of the premises is wrong.
 
-The codebase is a faithful subset of the canonical APF codebase v24.3.249 (3,745 bank-registered theorems across 422 modules). Each theorem in the manuscript traces to a named `check_*` function in the bundled `apf/` package, which can be called independently and returns a structured result.
+## What is not shown
 
-The codebase requires Python 3.8+ and NumPy / SciPy (some numerical lemmas use them; see `pyproject.toml`).
+- The two assumptions are not derived. The second is the stronger one, and whether it holds in general is open.
+- No least cost is given that would hold in every setting.
+- Quantum mechanics is not derived. A finite model shows that the assumptions are consistent. It is no evidence that nature satisfies them.
 
-## How to verify
+## What is in this repository
 
-Three paths, in order of increasing friction:
+| | |
+|---|---|
+| [`paper/`](paper) | The paper and its Technical Supplement, with the LaTeX source |
+| [`Lean/`](Lean) | The formal proofs. The [guide](Lean/README.md) lists every numbered result with its formal counterpart |
+| [`REVIEWERS_GUIDE.md`](REVIEWERS_GUIDE.md) | What rests on which assumption, where the argument can be attacked, and what has not been formalized |
 
-**1. Colab notebook — zero install.** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/blob/main/APF_Reviewer_Walkthrough.ipynb) Every key theorem is derived inline, with annotated cells you can inspect and modify. Run all cells — the full verification takes under a minute.
+All numbered results of the paper have been verified in Lean, except Theorem 13(c), which is due to Arthur Fine and is cited.
 
-**2. Browser — zero install.** Open the [Interactive Derivation DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/). Explore the dependency graph. Hover any node for its mathematical statement, key result, and shortest derivation chain to A1. Use **Animate dependency order** to explore the graph. The animation does not execute scientific checks.
+## Checking the proofs
 
-**3. Local execution.**
-
-```bash
-git clone https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction.git
-cd APF-Paper-1-The-Enforceability-of-Distinction
-pip install -e .
-python run_checks.py
-```
-
-Expected output:
-
-```
-      Paper 1 (The Enforceability of Distinction): 18 passed, 0 failed, 18 total — verified in <minutes>
-```
-
-**4. Individual inspection.**
-
-```python
-from apf.bank import get_check
-r = get_check('check_A1')()
-print(r['key_result'])
-```
-
-For reviewers, a [dedicated guide](REVIEWERS_GUIDE.md) walks through the logical architecture, the structural assumptions, and the anticipated objections.
-
----
-
-## Theorem mapping table
-
-This table maps every result in the manuscript to its executable verification.
-
-| Check | Type | Summary |
-|-------|------|---------|
-| `check_A1` | Other | A1: Finite Enforcement Capacity (THE AXIOM). |
-| `check_MD` | Other |  |
-| `check_A2` | Other |  |
-| `check_BW` | Other |  |
-| `check_L_epsilon_star` | Lemma | L_epsilon*: Minimum Enforceable Distinction. |
-| `check_L_cost` | Lemma | L_cost: Cost Functional Uniqueness (v3.1). |
-| `check_L_loc` | Lemma | L_loc: Locality from Admissibility Physics. |
-| `check_NT` | Other | NT: Non-Degeneracy Postulate. |
-| `check_L_nc` | Lemma | L_nc: Non-Closure from Admissibility Physics + Locality. |
-| `check_L_Delta` | Lemma |  |
-| `check_L_irr` | Lemma | L_irr: Irreversibility from Admissibility Physics. |
-| `check_T1` | Theorem | T1: Non-Closure -> Measurement Obstruction. |
-| `check_T_adj` | Theorem |  |
-| `check_T_alg` | Theorem | T_alg: Enforcement algebra A = Alg{E_d} cannot be faithfully represented |
-| `check_T2` | Theorem | T2: Non-Closure -> Operator Algebra on Hilbert Space. |
-| `check_T_Born` | Theorem | T_Born: Born Rule from Admissibility Invariance. |
-| `check_Tsirelson` | Theorem |  |
-| `check_T_canonical` | Theorem | T_canonical: The Canonical Object (Theorem 9.16, Paper 13 Section 9). |
-
-All check functions reside in `apf/core.py`. Every function listed above can be called independently and returns a structured result including its logical dependencies and the mathematical content it verifies.
-
----
-
-## The derivation chain
+Install Lean as described at [lean-lang.org/install](https://lean-lang.org/install/), download this repository, open a terminal in its folder, and run
 
 ```
-  Level 0: A1 · MD · A2 · BW
-  Level 1: L_epsilon_star · L_loc · L_nc
-  Level 2: L_cost · L_Delta
-  Level 3: NT · L_irr · T1
-  Level 4: T_adj
-  Level 5: T_alg
-  Level 6: T2
-  Level 7: T_Born · Tsirelson
-  Level 8: T_canonical
+lake exe cache get
+lake build
 ```
 
-The [interactive DAG](https://ethan-brooke.github.io/APF-Paper-1-The-Enforceability-of-Distinction/) shows the full graph with hover details and animated verification.
+The first command fetches Mathlib, the library on which the proofs rest. The second checks every proof, which takes about a minute on a machine with Mathlib in place. At the end the axioms behind the 111 results named in the supplement are listed. Only the three that are standard in Lean should occur: `propext`, `Classical.choice` and `Quot.sound`. The same check runs on GitHub whenever a file changes.
 
----
+A proof in Lean shows that a conclusion follows from the stated definitions. Whether the definitions describe the world has to be judged by reading them.
 
-## Repository structure
+## The foundations of the series
 
-```
-├── README.md                              ← you are here
-├── START_HERE.md                          ← AI operational checklist; read-first for AI agents
-├── REVIEWERS_GUIDE.md                     ← physics-first walkthrough for peer reviewers
-├── interactive_dag.html                   ← interactive D3.js derivation DAG (also served at docs/ via GitHub Pages)
-├── repo_map.json                          ← machine-readable map of this repo (root copy of ai_context/repo_map.json)
-├── theorems.json                          ← theorem catalog (root copy of ai_context/theorems.json)
-├── derivation_graph.json                  ← theorem DAG as JSON (root copy of ai_context/derivation_graph.json)
-├── ai_context/                            ← AI onboarding pack (corpus map, theorems, glossary, etc.)
-│   ├── AGENTS.md                          ← authoritative entry point for AI agents
-│   ├── FRAMEWORK_OVERVIEW.md              ← APF in 5 minutes
-│   ├── GLOSSARY.md                        ← axioms, PLEC primitives, epistemic tags
-│   ├── AUDIT_DISCIPLINE.md                ← engagement posture for critique/proposal
-│   ├── OPEN_PROBLEMS.md                   ← catalog of open problems + verdicts
-│   ├── repo_map.json                      ← machine-readable map of this repo
-│   ├── theorems.json                      ← machine-readable theorem catalog
-│   ├── derivation_graph.json              ← theorem DAG as JSON
-│   └── wiki/                              ← bundled APF wiki (concepts, papers, codebase)
-├── apf/
-│   ├── core.py                            ← 18 theorem check functions
-│   ├── apf_utils.py                       ← exact arithmetic + helpers
-│   └── bank.py                            ← registry and runner
-├── docs/
-│   └── index.html                         ← interactive derivation DAG (GitHub Pages)
-├── APF_Reviewer_Walkthrough.ipynb         ← Colab notebook
-├── run_checks.py                          ← convenience entry point
-├── pyproject.toml                         ← package metadata
-├── zenodo.json                            ← archival metadata
-├── Paper_1_Enforceability_of_Distinction_v5.2.tex                ← the paper
-├── Paper_1_Enforceability_of_Distinction_Supplement_v8.31.tex                ← Technical Supplement
+| Paper | Title | Subject |
+|---|---|---|
+| **1** | **The Enforceability of Distinction** | What it takes to hold a record, and what cannot be undone |
+| [5](https://github.com/Ethan-Brooke/APF-Paper-5-Quantum-Structure-in-Finite-Systems) | [Quantum Structure in Finite Systems](https://github.com/Ethan-Brooke/APF-Paper-5-Quantum-Structure-in-Finite-Systems) | Which conditions lead to the formalism of quantum mechanics |
+| [13](https://github.com/Ethan-Brooke/APF-Paper-13-The-Minimal-Admissibility-Core) | [The Minimal Admissibility Core](https://github.com/Ethan-Brooke/APF-Paper-13-The-Minimal-Admissibility-Core) | The assumptions of Papers 1 and 5 in one list, which is consistent and of which none can be omitted |
+| [50](https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics) | [A Finite Foundation for Quantum Mechanics from Bits and Records](https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics) | One finite model, constructed from pairs of bits and records |
 
-└── LICENSE                                ← MIT
-```
-
----
-
-## What this paper derives and what it does not
-
-**Derived:** (see Theorem mapping table above)
-
-**Not derived here:** Specific results outside this paper's scope live in companion papers — see the corpus table below for the full corpus (Papers 0-42).
-
----
+Paper 1 can be read without the others. The model of Paper 50 satisfies its assumptions, which shows that they are consistent. An illustrated introduction to the series is at [admissibilityphysics.com](https://admissibilityphysics.com), and all papers are listed in its [Reading Room](https://admissibilityphysics.com/reading-room.html).
 
 ## Citation
 
-```bibtex
-@software{apf-paper1,
-  title   = {The Enforceability of Distinction: Quantum Structure from Finite Enforcement Capacity},
-  author  = {Brooke, Ethan},
-  year    = {2026},
-  doi     = {10.5281/zenodo.18439200},
-  url     = {https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction}
-}
-```
+> E. S. Brooke, *The Enforceability of Distinction*, APF Paper 1, version 6.4, 2026. [doi:10.5281/zenodo.18439200](https://doi.org/10.5281/zenodo.18439200)
+>
+> E. S. Brooke, *The Enforceability of Distinction. Technical Supplement*, version 10.8, 2026. [doi:10.5281/zenodo.19714957](https://doi.org/10.5281/zenodo.19714957)
 
-For the full citation lineage (concept-DOI vs version-DOI, related identifiers, bibtex for all corpus papers), see [`ai_context/CITING.md`](ai_context/CITING.md).
+These DOIs lead to the newest version. Each version also has a DOI of its own, which is given on its page.
 
----
+## Authorship and licenses
 
-<!-- FOOTER:start -->
----
+The ideas, the questions and the interpretations are Ethan S. Brooke's. The Lean files, the proofs and the greater part of the text were produced by the language models Claude (Anthropic) and Codex (OpenAI) under his direction.
 
-## Published corpus
+No outside expert has reviewed the work yet. Corrections and questions are welcome at brooke.ethan@gmail.com.
 
-Use the [complete Reading Room](https://admissibilityphysics.com/reading-room.html) for the current public catalog and exact-edition citations.
+The paper and its supplement are © 2026 Ethan S. Brooke, under the Creative Commons Attribution 4.0 license ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Lean files are under the [Apache License 2.0](LICENSE).
 
-## Author
-
-Ethan Brooke — Independent Researcher, San Anselmo, California, USA.
-
-- ORCID: [0009-0001-2261-4682](https://orcid.org/0009-0001-2261-4682)
-- LinkedIn: [linkedin.com/in/ethanbrooke](https://www.linkedin.com/in/ethanbrooke/)
-- GitHub: [github.com/Ethan-Brooke](https://github.com/Ethan-Brooke)
-- Contact: brooke.ethan@gmail.com
-
-MIT — see [LICENSE](LICENSE).
-<!-- FOOTER:end -->
+Earlier editions of the paper, and the code that belonged to them, are superseded. They are kept in the branch [`earlier-editions`](https://github.com/Ethan-Brooke/APF-Paper-1-The-Enforceability-of-Distinction/tree/earlier-editions).
